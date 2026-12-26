@@ -1,0 +1,779 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fff5f7">
+<title>LUNÉRA | The Art of Little Details</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
+:root{--bg:#f6f0e8;--paper:#fffaf4;--ink:#33251f;--muted:#8d7b70;--gold:#b58a62;--rose:#c58d83;--line:rgba(117,83,62,.14);--shadow:0 18px 55px rgba(89,60,43,.12);--serif:'Playfair Display',Georgia,serif;--sans:'Vazirmatn',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);overflow-x:hidden}button,a{font:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:10;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
+.announcement{background:#392a24;color:#f8eee3;text-align:center;padding:9px 14px;font-size:11px;letter-spacing:.5px}.announcement b{color:#e4c39f;font-weight:600}
+header{height:76px;padding:0 clamp(18px,5vw,76px);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;background:rgba(246,240,232,.86);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px}.brand-mark{width:37px;height:37px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:var(--serif);font-size:20px;position:relative}.brand-mark:after{content:"";position:absolute;inset:4px;border:1px solid rgba(181,138,98,.38);border-radius:50%}.brand-name{font:600 24px var(--serif);letter-spacing:3px;direction:ltr}.brand-sub{font-size:8px;letter-spacing:2px;color:var(--muted);direction:ltr;margin-top:1px}
+.nav{display:flex;gap:30px;font-size:12px;color:#6d5b50}.nav a{position:relative;padding:8px 0}.nav a:after{content:"";position:absolute;bottom:1px;right:0;width:0;height:1px;background:var(--gold);transition:.3s}.nav a:hover:after{width:100%}
+.actions{display:flex;align-items:center;gap:10px}.icon-btn{width:39px;height:39px;border:1px solid var(--line);border-radius:50%;background:rgba(255,250,244,.65);color:var(--ink);display:grid;place-items:center;transition:.25s;position:relative}.icon-btn:hover{background:#fff;transform:translateY(-2px);box-shadow:0 8px 20px #8d6a4b20}.cart-count{position:absolute;top:-3px;left:-3px;background:var(--rose);color:white;width:17px;height:17px;border-radius:50%;font:10px var(--sans);display:grid;place-items:center}.menu-btn{display:none}
+.hero{min-height:610px;display:grid;grid-template-columns:1.02fr .98fr;align-items:center;padding:55px clamp(22px,8vw,125px) 65px;position:relative;overflow:hidden}
+.hero:before{content:"";position:absolute;width:570px;height:570px;border-radius:50%;background:radial-gradient(circle,#e8d1bd 0%,rgba(232,209,189,.45) 34%,transparent 70%);top:2%;left:-9%;filter:blur(3px);animation:breathe 8s ease-in-out infinite alternate}
+.hero-copy{position:relative;z-index:2;padding:25px 0}.eyebrow{font-size:10px;letter-spacing:3px;color:var(--gold);direction:ltr;text-align:right;font-weight:600}.hero h1{font:500 clamp(43px,6vw,82px)/1.08 var(--serif);direction:ltr;text-align:right;margin:20px 0 18px;letter-spacing:-2px}.hero h1 span{display:block;color:var(--rose);font-style:italic}.hero-copy p{color:var(--muted);font-size:13px;line-height:2.2;max-width:390px;margin:0 0 28px}.cta-row{display:flex;align-items:center;gap:18px}.primary{background:#3c2b24;color:#fff7ed;border:0;padding:14px 25px;border-radius:3px;font-size:12px;box-shadow:0 10px 24px #392a2426;transition:.3s}.primary:hover{background:#674b3d;transform:translateY(-3px);box-shadow:0 15px 28px #392a2435}.text-link{font-size:11px;color:#806b5c;border-bottom:1px solid #bca28e;padding-bottom:5px}
+.hero-visual{position:relative;z-index:1;min-height:480px;display:grid;place-items:center}.hero-orbit{width:min(39vw,440px);aspect-ratio:1;border:1px solid rgba(181,138,98,.34);border-radius:50%;position:absolute;animation:rotate 35s linear infinite}.hero-orbit:before,.hero-orbit:after{content:"";position:absolute;border:1px solid rgba(181,138,98,.22);border-radius:50%;inset:22px}.hero-orbit:after{inset:-17px;border-style:dashed;opacity:.5}.hero-photo{width:min(31vw,350px);aspect-ratio:.79;object-fit:cover;border-radius:48% 48% 4px 4px;box-shadow:0 30px 65px #684a3530;position:relative;z-index:2;filter:saturate(.82)}.floating-tag{position:absolute;z-index:3;background:rgba(255,250,244,.88);backdrop-filter:blur(10px);border:1px solid #fff;padding:13px 17px;box-shadow:var(--shadow);font-size:10px;color:#705b4d}.floating-tag strong{display:block;font:16px var(--serif);direction:ltr;color:#4b352a;margin-bottom:3px}.tag-one{right:1%;top:20%}.tag-two{left:0;bottom:17%}.spark{position:absolute;color:#c49b71;font-size:20px;animation:twinkle 3s ease-in-out infinite}.s1{top:12%;left:18%}.s2{bottom:15%;right:13%;animation-delay:1s}.s3{top:27%;right:9%;font-size:12px;animation-delay:1.7s}
+.section{padding:80px clamp(20px,7vw,105px)}.section-head{display:flex;align-items:end;justify-content:space-between;margin-bottom:30px}.section-kicker{font-size:9px;letter-spacing:3px;color:var(--gold);direction:ltr}.section-title{font:500 clamp(27px,3vw,40px) var(--serif);margin:8px 0 0;direction:ltr}.section-desc{font-size:11px;color:var(--muted);margin:0 0 5px}
+.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px}.category{height:240px;position:relative;overflow:hidden;background:#e6d9cc;cursor:pointer}.category img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1);filter:saturate(.75)}.category:hover img{transform:scale(1.08)}.category:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(37,25,19,.72))}.category-label{position:absolute;z-index:2;bottom:17px;right:18px;color:white}.category-label small{font-size:9px;letter-spacing:2px;direction:ltr;display:block;opacity:.8}.category-label strong{font:22px var(--serif);direction:ltr;display:block;margin-top:3px}
+.products-section{background:#efe6dc}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:transparent;color:#806e62;border-radius:30px;padding:8px 15px;font-size:10px;transition:.25s}.filter.active,.filter:hover{background:#3c2b24;color:#fff;border-color:#3c2b24}
+.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}.product-card{min-width:0;position:relative;transition:transform .35s}.product-card:hover{transform:translateY(-7px)}.product-image{height:290px;position:relative;overflow:hidden;background:#e5d7c8}.product-image img{width:100%;height:100%;object-fit:cover;transition:transform .7s;filter:saturate(.82)}.product-card:hover .product-image img{transform:scale(1.07)}.product-badge{position:absolute;top:12px;right:12px;background:rgba(255,250,244,.9);padding:6px 9px;font-size:9px;color:#8a6752}.quick-view{position:absolute;bottom:12px;left:12px;right:12px;border:0;background:rgba(255,250,244,.94);padding:11px;font-size:10px;opacity:0;transform:translateY(8px);transition:.3s;color:#4b352a}.product-card:hover .quick-view{opacity:1;transform:translateY(0)}.product-info{padding:13px 2px 0}.product-title{font-size:12px;font-weight:600;margin-bottom:7px}.product-meta{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:10px}.price{color:#674b3d;font-weight:700;font-size:12px}.heart{position:absolute;top:12px;left:12px;width:32px;height:32px;border:0;border-radius:50%;background:#fffaf0dc;color:#9c7465;font-size:16px;z-index:2}.heart.liked{color:#bd6d70}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:8%;align-items:center}.story-image{height:440px;position:relative}.story-image img{width:78%;height:100%;object-fit:cover;position:absolute;left:0;top:0;filter:saturate(.7)}.story-image:before{content:"";position:absolute;width:65%;height:85%;right:0;bottom:-17px;border:1px solid #bd9a79}.story-image:after{content:"L";position:absolute;right:8%;top:8%;font:110px var(--serif);color:#c6a88955}.story-copy p{font-size:12px;line-height:2.3;color:var(--muted);max-width:440px}.story-copy .primary{margin-top:13px}
+.quote-band{background:#3a2a24;color:#f6eee5;text-align:center;padding:60px 20px;position:relative;overflow:hidden}.quote-band:before,.quote-band:after{content:"✧";position:absolute;color:#b58a62;font-size:65px;opacity:.35}.quote-band:before{right:12%;top:13px}.quote-band:after{left:12%;bottom:0}.quote-band p{font:italic clamp(24px,4vw,39px) var(--serif);direction:ltr;margin:0 0 12px}.quote-band small{font-size:9px;letter-spacing:3px;color:#c9a985}
+.newsletter{padding:70px 20px;text-align:center;background:radial-gradient(ellipse at 50% 100%,#e7d4c2,transparent 65%)}.newsletter h2{font:32px var(--serif);direction:ltr;margin:8px 0}.newsletter p{font-size:11px;color:var(--muted)}.email-form{display:flex;max-width:410px;margin:22px auto 0;border-bottom:1px solid #a88a70;padding:7px 0}.email-form input{flex:1;min-width:0;border:0;background:transparent;outline:0;font:11px var(--sans);text-align:right}.email-form button{border:0;background:transparent;color:#795b47;font-size:11px}
+footer{background:#2f231e;color:#e9ded2;padding:48px clamp(20px,7vw,105px) 25px}.footer-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap}.footer-brand .brand-name{color:#f4e7d8}.footer-brand p{font-size:10px;color:#b8a69a;max-width:230px;line-height:2}.footer-links{display:flex;gap:55px}.footer-links strong{font-size:11px;display:block;margin-bottom:15px}.footer-links a{display:block;font-size:10px;color:#b8a69a;margin:9px 0}.copyright{border-top:1px solid #ffffff20;margin-top:35px;padding-top:18px;color:#9f8d81;font-size:9px;display:flex;justify-content:space-between;gap:10px}
+.drawer-backdrop,.modal-backdrop{position:fixed;inset:0;background:#20161175;z-index:40;opacity:0;visibility:hidden;transition:.3s}.drawer-backdrop.open,.modal-backdrop.open{opacity:1;visibility:visible}.cart-drawer{position:fixed;z-index:41;top:0;left:0;height:100dvh;width:min(410px,92vw);background:var(--paper);padding:25px;transform:translateX(-105%);transition:.4s cubic-bezier(.2,.8,.2,1);display:flex;flex-direction:column}.cart-drawer.open{transform:translateX(0)}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.drawer-head h3{font:24px var(--serif);direction:ltr;margin:0}.close-btn{border:0;background:transparent;font-size:23px;color:#806b5c}.cart-items{overflow:auto;flex:1;padding:15px 0}.cart-item{display:flex;gap:13px;padding:12px 0;border-bottom:1px solid var(--line)}.cart-item img{width:68px;height:78px;object-fit:cover}.cart-item-info{flex:1}.cart-item-info strong{font-size:11px}.cart-item-info small{display:block;color:var(--muted);font-size:10px;margin:7px 0}.qty{display:flex;align-items:center;gap:9px;font-size:11px}.qty button{width:22px;height:22px;border:1px solid var(--line);background:transparent;border-radius:50%}.remove{border:0;background:transparent;color:#a77d72;font-size:10px}.cart-bottom{border-top:1px solid var(--line);padding-top:18px}.total{display:flex;justify-content:space-between;font-size:12px;margin-bottom:15px}.checkout{width:100%}.empty{text-align:center;color:var(--muted);font-size:12px;padding:50px 10px}
+.modal{position:fixed;z-index:51;top:50%;left:50%;width:min(720px,92vw);max-height:88dvh;overflow:auto;background:var(--paper);transform:translate(-50%,-46%) scale(.97);opacity:0;visibility:hidden;transition:.3s;display:grid;grid-template-columns:1fr 1fr;box-shadow:var(--shadow)}.modal.open{transform:translate(-50%,-50%) scale(1);opacity:1;visibility:visible}.modal img{width:100%;height:100%;min-height:360px;object-fit:cover}.modal-copy{padding:35px 28px;position:relative}.modal-copy h3{font:28px var(--serif);margin:10px 0;direction:ltr}.modal-copy p{font-size:11px;color:var(--muted);line-height:2}.modal-close{position:absolute;top:12px;left:14px;border:0;background:transparent;font-size:22px}.toast{position:fixed;z-index:70;bottom:25px;right:50%;transform:translate(50%,20px);background:#382921;color:#fff4e8;padding:12px 20px;font-size:11px;opacity:0;pointer-events:none;transition:.3s;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(50%,0)}
+.mobile-nav{display:none}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s,transform .8s}.reveal.visible{opacity:1;transform:none}
+@keyframes rotate{to{transform:rotate(360deg)}}@keyframes breathe{to{transform:scale(1.12);opacity:.7}}@keyframes twinkle{0%,100%{opacity:.35;transform:scale(.8) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(25deg)}}
+@media(max-width:850px){.nav{gap:16px}.hero{padding-inline:5vw;min-height:540px}.hero-visual{min-height:390px}.category-grid,.product-grid{grid-template-columns:repeat(2,1fr)}.category{height:210px}.product-image{height:270px}.story{gap:5%}.story-image{height:360px}}
+@media(max-width:620px){.announcement{font-size:9px}header{height:65px;padding:0 17px}.nav{display:none}.brand-name{font-size:21px}.brand-mark{width:33px;height:33px}.actions{gap:7px}.icon-btn{width:35px;height:35px}.menu-btn{display:grid}.hero{grid-template-columns:1fr;padding:32px 22px 50px;min-height:auto}.hero-copy{padding:10px 0 0}.hero h1{font-size:55px;margin:14px 0}.hero-copy p{font-size:12px}.hero-visual{min-height:370px;margin-top:10px}.hero-orbit{width:300px}.hero-photo{width:245px}.tag-one{right:0;top:14%}.tag-two{left:0;bottom:12%}.section{padding:58px 18px}.section-head{align-items:start;gap:15px;flex-direction:column}.section-desc{margin:0}.category-grid{gap:10px}.category{height:185px}.category-label{right:12px;bottom:13px}.category-label strong{font-size:19px}.products-section .section-head{gap:18px}.filters{gap:6px}.filter{padding:7px 11px;font-size:9px}.product-grid{gap:17px 11px}.product-image{height:210px}.product-title{font-size:11px}.product-meta{font-size:9px}.price{font-size:10px}.quick-view{opacity:1;transform:none;bottom:8px;padding:8px;font-size:9px}.heart{width:29px;height:29px}.story{grid-template-columns:1fr;gap:35px}.story-image{height:330px;width:90%;margin:auto}.story-copy{padding:0 5px}.quote-band{padding:48px 25px}.newsletter{padding:55px 20px}.footer-links{gap:30px}.copyright{flex-direction:column}.modal{grid-template-columns:1fr;top:50%;max-height:90dvh}.modal img{height:240px;min-height:0}.modal-copy{padding:25px}.mobile-nav{display:block;position:fixed;z-index:35;top:0;right:0;width:min(310px,85vw);height:100dvh;background:var(--paper);padding:28px;transform:translateX(105%);transition:.35s;box-shadow:var(--shadow)}.mobile-nav.open{transform:translateX(0)}.mobile-nav .close-btn{float:left}.mobile-nav .brand{margin:28px 0 40px}.mobile-nav a{display:block;padding:15px 0;border-bottom:1px solid var(--line);font-size:13px}.mobile-nav-back{position:fixed;inset:0;background:#20161170;z-index:34;opacity:0;visibility:hidden;transition:.3s}.mobile-nav-back.open{opacity:1;visibility:visible}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* Gift studio + wishlist inspired by the reference, redesigned for LUNÉRA */
+.gift-studio{position:relative;overflow:hidden;background:linear-gradient(125deg,#f8eee3 0%,#ead8c7 52%,#f4e8df 100%);border:1px solid #d9c2aa;padding:clamp(24px,5vw,54px);display:grid;grid-template-columns:.9fr 1.1fr;gap:38px;align-items:center}
+.gift-studio:before{content:"✧";position:absolute;left:5%;top:-35px;font:180px var(--serif);color:#b58a6220;pointer-events:none}
+.gift-intro{position:relative;z-index:1}.gift-intro h3{font:500 clamp(30px,4vw,48px)/1.15 var(--serif);direction:ltr;margin:12px 0;color:#49352a}.gift-intro p{font-size:12px;line-height:2.2;color:#806d60;max-width:350px}.gift-form{position:relative;z-index:1;background:#fffaf4c9;border:1px solid #fff;padding:22px;box-shadow:0 20px 50px #76533a14;backdrop-filter:blur(12px)}.gift-field{margin-bottom:17px}.gift-field label{display:block;font-size:11px;color:#705b4d;margin-bottom:8px}.gift-options{display:flex;gap:8px;flex-wrap:wrap}.gift-option{border:1px solid #d9c6b5;background:transparent;color:#705b4d;border-radius:30px;padding:9px 14px;font-size:10px;transition:.25s}.gift-option.active,.gift-option:hover{background:#49352a;color:#fff7ed;border-color:#49352a}.gift-submit{width:100%;margin-top:5px}.gift-result{display:none;margin-top:18px;padding-top:16px;border-top:1px solid #d8c5b4}.gift-result.show{display:block;animation:fadeUp .5s both}.gift-result-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:11px}.gift-result-items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.gift-mini{display:flex;align-items:center;gap:9px;background:#fffaf4;padding:8px;border:1px solid #eee1d4;font-size:10px}.gift-mini img{width:48px;height:48px;object-fit:cover}.gift-total{display:flex;justify-content:space-between;margin:13px 0;font-size:12px}.gift-actions{display:flex;gap:8px}.gift-actions button{flex:1;font-size:10px;padding:11px 8px}
+.wishlist-section{background:#f8f2eb}.wishlist-head{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:22px}.wishlist-head p{font-size:11px;color:var(--muted);margin:0}.wishlist-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}.wish-card{background:#fffaf4;padding:10px;position:relative;border:1px solid var(--line);animation:fadeUp .4s both}.wish-card img{width:100%;height:160px;object-fit:cover}.wish-card strong{display:block;font-size:11px;margin:9px 0 5px}.wish-card small{color:var(--muted);font-size:10px}.wish-remove{position:absolute;top:17px;left:17px;border:0;border-radius:50%;width:29px;height:29px;background:#fffaf0;color:#a86f6b;font-size:17px}.wishlist-empty{grid-column:1/-1;text-align:center;padding:35px 15px;border:1px dashed #cbb6a2;color:#8d7b70;font-size:12px}.wishlist-tools{display:flex;gap:8px}.wishlist-tools button{font-size:10px;padding:9px 13px}.heart.liked{background:#fff0ee;color:#b96f73}.product-card .heart{transition:transform .25s,background .25s}.product-card .heart:active{transform:scale(1.25)}
+@media(max-width:760px){.gift-studio{grid-template-columns:1fr;gap:18px;padding:25px 18px}.gift-intro h3{font-size:35px}.gift-form{padding:17px}.gift-result-items{grid-template-columns:1fr 1fr}.wishlist-head{align-items:flex-start;flex-direction:column}.wishlist-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.wish-card img{height:145px}.wishlist-tools{width:100%}.wishlist-tools button{flex:1}}
+
+
+/* LUNÉRA marketplace layout: familiar shopping flow, with its own warm identity */
+:root{--bg:#f4f4f4;--paper:#fff;--ink:#292524;--muted:#77716d;--gold:#a87950;--rose:#c47d82;--line:#e9e5e2;--shadow:0 5px 22px rgba(40,30,20,.07)}
+body{background:#f4f4f4;color:#292524}.grain{display:none}.announcement{background:#fff;color:#5e5149;padding:8px 12px;border-bottom:1px solid #eee;font-size:11px}.announcement b{color:#a87950}
+.market-header{height:auto;display:block;padding:0 clamp(14px,4vw,55px);background:#fff;border-bottom:1px solid #e8e4e0;backdrop-filter:none}.market-top{min-height:82px;display:flex;align-items:center;gap:24px;max-width:1450px;margin:auto}.market-header .brand{flex:0 0 auto}.market-header .brand-mark{background:#fbf5ef}.market-header .brand-name{color:#5a4034}.market-search{height:46px;max-width:650px;flex:1;background:#f3f2f1;border-radius:9px;display:flex;align-items:center;padding:0 15px;gap:10px;color:#987b68}.market-search span{font-size:25px}.market-search input{border:0;outline:0;background:transparent;width:100%;font:12px var(--sans);color:#403630}.market-actions{display:flex;align-items:center;gap:10px;white-space:nowrap}.login-btn,.cart-market{border:1px solid #e6dfd8;background:#fff;border-radius:8px;padding:11px 14px;font-size:11px;color:#55463d}.cart-market{background:#49352a;color:white;border-color:#49352a;position:relative;padding-left:28px}.cart-market .cart-count{top:-7px;left:-6px;background:#c47d82}.market-nav{max-width:1450px;margin:auto;min-height:43px;display:flex;align-items:center;gap:26px;border-top:1px solid #f1eeeb;white-space:nowrap;overflow:auto}.market-nav a{font-size:11px;color:#655951}.market-nav a:first-child{font-weight:700;color:#44352e}.market-nav span{margin-right:auto;font-size:10px;color:#a87950}.market-hero{max-width:1450px;margin:18px auto 0;background:linear-gradient(110deg,#f3e5d8,#ead6c8 48%,#f8f1e9);border-radius:13px;min-height:370px;padding:35px clamp(22px,6vw,85px);grid-template-columns:1fr .85fr;overflow:hidden}.market-hero:before{left:-8%;top:-20%;width:520px;height:520px}.market-hero .hero-copy{padding:10px 0}.market-hero h1{font:800 clamp(30px,4.2vw,53px)/1.45 var(--sans);letter-spacing:-1px;direction:rtl}.market-hero h1 span{font:700 inherit;color:#9e6d61}.market-hero .hero-copy p{font-size:13px;color:#69594f;line-height:2;max-width:460px}.market-hero .primary{border-radius:8px;background:#49352a;padding:13px 22px}.market-hero .hero-visual{min-height:300px}.market-hero .hero-photo{width:min(27vw,300px);height:300px;aspect-ratio:auto;object-fit:cover;border-radius:12px;filter:none;box-shadow:0 18px 40px #5d40302c}.market-hero .hero-orbit{width:min(32vw,350px)}.market-hero .floating-tag{border-radius:9px}.hero-trust{display:flex;gap:18px;flex-wrap:wrap;margin-top:24px;color:#745f52;font-size:10px}.market-benefits{max-width:1450px;margin:16px auto 0;padding:17px 20px;background:#fff;border:1px solid #eee9e5;border-radius:11px;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.market-benefits>div{display:grid;grid-template-columns:38px 1fr;grid-template-rows:auto auto;column-gap:9px;align-items:center;border-left:1px solid #eee;padding:2px 15px}.market-benefits>div:last-child{border:0}.market-benefits b{grid-row:1/3;width:35px;height:35px;border-radius:50%;display:grid;place-items:center;background:#f8eee7;color:#a87950;font-size:18px}.market-benefits strong{font-size:11px}.market-benefits small{font-size:9px;color:#8b817a;margin-top:3px}.section{max-width:1450px;margin:0 auto;padding:40px clamp(16px,3vw,42px)}.section-head{align-items:center;margin-bottom:20px}.section-title{font:700 21px var(--sans);direction:rtl;color:#3b302b}.section-kicker{font:600 9px var(--sans);letter-spacing:1px;direction:rtl}.section-desc{font-size:10px}.category-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.category{height:190px;border-radius:10px;background:#eee;box-shadow:0 3px 14px #00000008}.category img{filter:none}.category:after{inset:45% 0 0}.category-label strong{font:700 16px var(--sans);direction:rtl}.category-label small{font-size:9px;letter-spacing:0;direction:rtl}.products-section{max-width:none;background:#f4f4f4;padding:40px max(16px,calc((100vw - 1366px)/2))}.products-section>.section-head,.products-section>.filters,.products-section>.product-grid{max-width:1366px;margin-left:auto;margin-right:auto}.products-section .section-head{margin-bottom:17px}.filters{margin-bottom:16px}.filter{border-radius:7px;background:#fff;border-color:#e6dfd8;color:#655951;padding:8px 14px}.filter.active,.filter:hover{background:#49352a;color:#fff;border-color:#49352a}.product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}.product-card{background:#fff;border:1px solid #ece8e5;border-radius:10px;padding:10px;transition:box-shadow .25s,transform .25s;overflow:hidden}.product-card:hover{transform:translateY(-3px);box-shadow:0 10px 26px #49352a13}.product-image{height:220px;border-radius:7px;background:#f8f5f2}.product-image img{filter:none}.product-badge{background:#f7e9e6;color:#a75f62;border-radius:4px;font-size:9px}.heart{top:9px;left:9px;box-shadow:0 2px 7px #00000012}.quick-view{opacity:1;transform:none;bottom:8px;left:8px;right:8px;border-radius:6px;background:#ffffffed;padding:9px}.product-info{padding:12px 3px 3px}.product-title{font-size:12px;min-height:36px;line-height:1.8}.product-rating{font-size:10px;color:#9a754c;margin:5px 0 9px}.product-rating small{color:#999}.product-price-row{display:flex;justify-content:flex-end}.price{font-size:13px;color:#3f332d}.product-delivery{font-size:9px;color:#8a817a;margin-top:8px;border-top:1px solid #f0ece9;padding-top:8px}.add-product{width:100%;margin-top:9px;border:1px solid #d9c8b9;background:#fffaf6;color:#76533e;border-radius:6px;padding:9px;font-size:10px}.add-product:hover{background:#49352a;color:#fff}.gift-studio{border-radius:12px}.wishlist-section{background:#fff;border-radius:12px}.story{background:#fff;border-radius:12px;margin-top:22px;margin-bottom:22px}.quote-band{background:#49352a}.newsletter{background:#f8f1eb}footer{background:#342720}
+@media(max-width:850px){.market-top{gap:12px}.market-nav{gap:17px}.market-benefits{grid-template-columns:repeat(2,1fr)}.market-benefits>div:nth-child(2){border-left:0}.market-hero{margin:12px 12px 0}.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.announcement{font-size:9px}.market-header{padding:0 12px}.market-top{min-height:68px;gap:9px;flex-wrap:wrap;padding:9px 0}.market-header .brand{gap:6px}.market-header .brand-name{font-size:17px;letter-spacing:1px}.market-header .brand-sub{font-size:6px;letter-spacing:1px}.market-header .brand-mark{width:30px;height:30px;font-size:16px}.market-header .menu-btn{display:grid;order:0}.market-search{order:3;flex-basis:100%;max-width:none;height:40px}.market-search input{font-size:10px}.market-actions{margin-right:auto;gap:6px}.login-btn{display:none}.cart-market{font-size:9px;padding:9px 13px 9px 24px}.market-nav{min-height:39px;gap:18px}.market-nav a{font-size:10px}.market-nav span{display:none}.market-hero{grid-template-columns:1fr;margin:10px 10px 0;padding:24px 20px 14px;min-height:0}.market-hero .hero-copy{padding:0}.market-hero h1{font-size:32px;margin:10px 0}.market-hero .hero-copy p{font-size:11px;margin-bottom:16px}.market-hero .hero-visual{min-height:235px;margin-top:4px}.market-hero .hero-photo{width:185px;height:210px}.market-hero .hero-orbit{width:225px}.market-hero .floating-tag{font-size:8px;padding:9px}.market-hero .floating-tag strong{font-size:12px}.hero-trust{gap:10px;font-size:9px;margin-top:17px}.market-benefits{margin:10px 10px 0;padding:12px 8px;gap:8px}.market-benefits>div{padding:3px 6px;grid-template-columns:30px 1fr;column-gap:6px}.market-benefits b{width:28px;height:28px;font-size:14px}.market-benefits strong{font-size:9px}.market-benefits small{font-size:8px}.section{padding:30px 13px}.section-title{font-size:18px}.section-head{gap:6px}.category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.category{height:150px}.category-label strong{font-size:14px}.products-section{padding:30px 10px}.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product-card{padding:7px;border-radius:8px}.product-image{height:165px}.product-title{font-size:10px;min-height:35px}.product-rating{font-size:9px}.price{font-size:11px}.product-delivery{font-size:8px}.add-product{font-size:9px;padding:8px}.filters{gap:5px}.filter{font-size:9px;padding:7px 10px}.gift-studio{border-radius:9px}.wishlist-section,.story{border-radius:9px}.wishlist-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+.route-view{display:none;max-width:1240px;margin:34px auto 70px;padding:0 24px;min-height:55vh}.route-view.active{display:block}
+.route-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin-bottom:24px;border-bottom:1px solid var(--line);padding-bottom:17px}
+.route-head h1{font-size:clamp(23px,3vw,34px);margin:0;color:var(--ink)}.route-head p{margin:7px 0 0;color:var(--muted);font-size:13px}
+.route-products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}.route-category-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.route-category{position:relative;overflow:hidden;border-radius:16px;min-height:220px;cursor:pointer;background:#eadfd3}.route-category img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;transition:transform .5s}.route-category:hover img{transform:scale(1.05)}.route-category:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#211710a8,transparent 70%)}.route-category strong{position:absolute;bottom:18px;right:18px;color:white;z-index:1;font-size:19px}
+.route-panel{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:25px;box-shadow:var(--shadow);line-height:2}.route-toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:18px}.route-toolbar select{border:1px solid var(--line);border-radius:9px;padding:9px;background:#fffaf4;color:var(--ink)}
+.route-empty{text-align:center;padding:55px 15px;color:var(--muted);background:var(--paper);border:1px dashed var(--line);border-radius:15px}.route-form{max-width:520px;margin:auto}.route-form input,.route-form textarea{display:block;width:100%;margin:8px 0 17px;padding:12px;border:1px solid var(--line);border-radius:9px;background:#fffaf4}.route-primary{background:var(--ink);color:#fff8f0;border:0;border-radius:9px;padding:12px 20px}
+@media(max-width:800px){.route-view{padding:0 14px;margin:24px auto 55px}.route-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.route-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.route-category{min-height:175px}.route-panel{padding:17px}.route-head{align-items:start;flex-direction:column}}
+
+/* LUNERA PINK THEME: palette-only refinement; layout, imagery and navigation preserved */
+:root{--bg:#fff5f7;--paper:#fffafb;--ink:#39252e;--muted:#927b84;--gold:#b77c91;--rose:#d58ca7;--line:rgba(157,91,119,.17);--shadow:0 18px 55px rgba(111,55,78,.10)}
+body{background:#fff5f7;color:#39252e}
+.announcement{background:#713e54;color:#fff4f7}.announcement b{color:#ffd7e5}
+.market-header{background:#fffafb;border-bottom-color:#f0dce4}
+.market-header .brand-mark{background:#fff1f5;border-color:#c78ba2;color:#b2768e}
+.market-header .brand-mark:after{border-color:#d9a8ba}
+.market-header .brand-name{color:#633c4d}
+.market-search{background:#fff1f5;color:#ad7189}
+.market-search input{color:#49313b}
+.login-btn,.cart-market{border-color:#eed6e0;background:#fffafb;color:#684455}
+.cart-market{background:#8c526b;color:#fff;border-color:#8c526b}
+.cart-market .cart-count{background:#d58ca7;color:#fff}
+.market-nav{border-top-color:#f4e5eb}
+.market-nav a{color:#765765}
+.market-nav a:first-child{color:#8e4f6b}
+.market-nav span{color:#b2768e}
+.market-hero{background:linear-gradient(112deg,#f9e4ec 0%,#f2d5e0 48%,#fff0f4 100%)}
+.market-hero:before{background:radial-gradient(circle,#f1cbd9 0%,rgba(241,203,217,.42) 36%,transparent 72%)}
+.market-hero h1 span{color:#b76586}
+.market-hero .hero-copy p{color:#765b67}
+.market-hero .primary,.primary{background:#8b5069;color:#fff8fa;box-shadow:0 10px 24px #8b506926}
+.market-hero .primary:hover,.primary:hover{background:#713e54;box-shadow:0 15px 28px #713e5435}
+.market-hero .hero-orbit{border-color:rgba(183,124,145,.42)}
+.market-hero .hero-orbit:before,.market-hero .hero-orbit:after{border-color:rgba(183,124,145,.28)}
+.market-hero .hero-photo{box-shadow:0 18px 40px #9a5d762b}
+.market-hero .floating-tag{background:rgba(255,250,251,.9);border-color:#fff;color:#795464}
+.market-hero .floating-tag strong{color:#713e54}
+.hero-trust{color:#805e6d}
+.market-benefits{background:#fffafb;border-color:#f0dfe6}
+.market-benefits>div{border-left-color:#f2e3e9}
+.market-benefits b{background:#fbeaf0;color:#a95f7d}
+.market-benefits small{color:#927b84}
+.section-title{color:#49313b}
+.section-kicker{color:#b2768e}
+.category{background:#f5e4ea}
+.category-label strong{color:#fff}
+.products-section{background:#fbedf2}
+.filter{background:#fffafb;border-color:#efd9e2;color:#765765}
+.filter.active,.filter:hover{background:#8b5069;color:#fff;border-color:#8b5069}
+.product-card{background:#fffafb;border-color:#f0dfe6}
+.product-image{background:#f9edf1}
+.product-badge{background:#fbe5ed;color:#a34f72}
+.heart{background:#fff5f8;color:#ad6684}
+.heart.liked{background:#ffe6ee;color:#c04f78}
+.product-rating{color:#b17b8e}
+.price{color:#704456}
+.add-product{border-color:#e8c5d3;background:#fff5f8;color:#8b5069}
+.add-product:hover{background:#8b5069;color:#fff}
+.gift-studio{background:linear-gradient(125deg,#fff0f4 0%,#f3d9e3 52%,#fff5f7 100%);border-color:#e7c3d1}
+.gift-studio:before{color:#bd789522}
+.wishlist-section{background:#fffafb}
+.wish-card{background:#fffafb}
+.wish-remove{background:#fff0f5;color:#b45e7d}
+.wishlist-empty{border-color:#e6c6d3;color:#927b84}
+.story{background:#fffafb}
+.story-image:before{border-color:#d6a0b4}
+.story-image:after{color:#d39ab055}
+.quote-band{background:#713e54;color:#fff4f7}
+.quote-band small{color:#f1bfd0}
+.newsletter{background:radial-gradient(ellipse at 50% 100%,#f2d7e1,transparent 65%)}
+.email-form{border-bottom-color:#c58ba1}
+.email-form button{color:#8b5069}
+footer{background:#49303b;color:#f8eaf0}
+footer a,footer p{color:#e4cbd5}
+.route-head h1{color:#39252e}
+.route-panel{background:#fffafb;border-color:#f0dfe6}
+.route-toolbar select,.route-form input,.route-form textarea{background:#fff5f8;border-color:#efd9e2;color:#49313b}
+.route-primary{background:#8b5069;color:#fff8fa}
+.route-empty{background:#fffafb;border-color:#e6c6d3;color:#927b84}
+@media(max-width:850px){.market-benefits>div{border-left-color:#f2e3e9}}
+
+
+/* LUNÉRA cinematic product atelier: pink edition */
+.atelier-hero{position:relative;isolation:isolate;overflow:hidden;min-height:690px;height:min(790px,calc(100svh - 130px));margin:16px clamp(10px,2.2vw,32px) 0;border-radius:17px;background:
+ radial-gradient(ellipse at 74% 27%,rgba(226,151,177,.28),transparent 34%),
+ radial-gradient(ellipse at 14% 82%,rgba(142,71,100,.32),transparent 38%),
+ linear-gradient(125deg,#24151d 0%,#3a202d 48%,#21151d 100%);color:#fff7f8;box-shadow:0 24px 70px rgba(89,42,62,.18)}
+.atelier-hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.16;background-image:radial-gradient(rgba(255,255,255,.55) .55px,transparent .7px);background-size:5px 5px;mask-image:linear-gradient(90deg,black,transparent 90%)}
+.atelier-topline{position:absolute;z-index:5;top:34px;left:5.2%;right:5.2%;display:flex;justify-content:space-between;align-items:flex-start;pointer-events:none}
+.atelier-kicker{font:500 9px var(--sans);letter-spacing:2.5px;color:#e9b7c8;direction:ltr}
+.atelier-intro h1{font:500 clamp(31px,3.8vw,52px)/1.2 var(--serif);margin:13px 0 8px;color:#fff4f5;direction:rtl}
+.atelier-intro h1 em{font-weight:400;color:#f1b9cc}
+.atelier-intro p{font-size:11px;color:rgba(255,239,244,.7);margin:0}
+.atelier-index{text-align:left;display:flex;flex-direction:column;gap:8px;color:rgba(255,238,244,.58);font:9px var(--sans);letter-spacing:1.6px;direction:ltr}
+.atelier-index b{font:400 15px var(--serif);color:#f5d6df;letter-spacing:2px}
+.atelier-stage{position:absolute;inset:0;overflow:hidden;perspective:1200px}
+.atelier-camera{position:absolute;inset:0;transform-origin:0 0;will-change:transform;transition:transform 1.4s cubic-bezier(.55,0,.22,1);z-index:1}
+.atelier-wall{position:absolute;inset:0;background:
+ radial-gradient(ellipse at 10% 45%,rgba(235,163,188,.12),transparent 32%),
+ radial-gradient(ellipse at 50% 34%,rgba(255,210,220,.12),transparent 50%),
+ linear-gradient(180deg,#38232e 0%,#251720 73%,#120d12 100%)}
+.atelier-wall:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 0 4%,rgba(255,220,229,.045) 4.1%,transparent 4.3% 95.7%,rgba(255,220,229,.04) 95.9%,transparent 96%),repeating-linear-gradient(0deg,transparent 0 92px,rgba(255,225,232,.025) 93px,transparent 95px)}
+.atelier-niches{position:absolute;left:4.5%;right:4.5%;top:27%;height:48%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.7vw,25px);align-items:stretch;z-index:2}
+.atelier-niche{position:relative;min-width:0;border:1px solid rgba(255,221,231,.42);border-radius:5px;padding:8px;background:linear-gradient(145deg,rgba(255,226,235,.16),rgba(83,43,59,.55));box-shadow:inset 0 0 0 4px rgba(245,198,213,.08),0 13px 26px rgba(0,0,0,.35);cursor:pointer;transition:opacity .55s,filter .55s,box-shadow .3s,transform .3s;overflow:visible}
+.atelier-niche:before{content:"";position:absolute;inset:-1px;border-radius:5px;pointer-events:none;border:1px solid rgba(250,212,223,.45);box-shadow:inset 0 0 26px rgba(245,174,197,.16),0 0 22px rgba(234,153,181,.10);z-index:3}
+.atelier-niche:after{content:"";position:absolute;left:12%;right:12%;top:-2px;height:36%;background:radial-gradient(ellipse at 50% 0,rgba(255,225,231,.35),transparent 72%);filter:blur(12px);pointer-events:none}
+.atelier-niche img.main-img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:center;border-radius:2px;filter:saturate(.88) contrast(1.02);transition:transform .7s,filter .7s}
+.atelier-niche .atelier-reflection{position:absolute;left:8px;right:8px;top:calc(100% + 5px);height:34%;z-index:0;overflow:hidden;opacity:.18;transform:scaleY(-1);transform-origin:center top;mask-image:linear-gradient(0deg,transparent,black 70%);-webkit-mask-image:linear-gradient(0deg,transparent,black 70%);pointer-events:none}
+.atelier-reflection img{width:100%;height:100%;object-fit:cover;filter:blur(1px) saturate(.7)}
+.atelier-niche:hover{transform:translateY(-5px);box-shadow:inset 0 0 30px rgba(255,207,220,.22),0 0 30px rgba(240,166,193,.26),0 20px 35px #0007}
+.atelier-niche:hover:before{box-shadow:inset 0 0 30px rgba(255,207,220,.28),0 0 30px rgba(240,166,193,.25)}
+.atelier-niche-label{position:absolute;top:calc(100% + 13px);left:0;right:0;text-align:center;z-index:5;opacity:0;transform:translateY(7px);transition:.25s;pointer-events:none}
+.atelier-niche:hover .atelier-niche-label,.atelier-niche:focus-visible .atelier-niche-label{opacity:1;transform:none}
+.atelier-niche-label b{display:block;font:400 clamp(14px,1.3vw,19px) var(--serif);color:#fff0f3;white-space:nowrap}
+.atelier-niche-label small{display:block;margin-top:6px;color:#e7b5c5;font:9px var(--sans);letter-spacing:1.4px;direction:ltr}
+.atelier-floor{position:absolute;left:-10%;right:-10%;top:77%;bottom:-35%;background:linear-gradient(180deg,rgba(13,8,12,.1),rgba(8,5,8,.95) 45%,#090609);transform:perspective(450px) rotateX(7deg);transform-origin:top;z-index:0}
+.atelier-floor:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 19%,rgba(255,190,211,.07) 19.1%,transparent 19.3% 20%);opacity:.25}
+.atelier-hint{position:absolute;z-index:5;bottom:54px;left:0;right:0;text-align:center;color:rgba(255,237,242,.62);font-size:10px;letter-spacing:.3px;transition:opacity .25s}
+.atelier-hint span{color:#f0b5c9;margin-right:6px}
+.atelier-bottom-note{position:absolute;z-index:5;bottom:19px;left:5%;right:5%;display:flex;justify-content:space-between;color:rgba(255,230,238,.36);font:8px var(--sans);letter-spacing:1.6px;direction:ltr;pointer-events:none}
+.atelier-detail{position:absolute;z-index:8;left:5.5%;top:50%;width:min(330px,31%);transform:translateY(-44%) translateX(-14px);opacity:0;visibility:hidden;color:#fff4f6;transition:opacity .35s,transform .5s,visibility .35s;direction:rtl}
+.atelier-detail.on{opacity:1;visibility:visible;transform:translateY(-44%) translateX(0)}
+.atelier-detail-kicker{font:9px var(--sans);letter-spacing:1.8px;color:#e7b4c5;direction:ltr;text-align:left;text-transform:uppercase}
+.atelier-detail h2{font:400 clamp(27px,3.2vw,43px)/1.2 var(--serif);margin:14px 0 11px;color:#fff4f6}
+.atelier-detail p{font-size:11px;line-height:2;color:rgba(255,239,243,.76);margin:0;max-width:310px}
+.atelier-specs{margin-top:22px;border-top:1px solid rgba(255,233,240,.2);border-bottom:1px solid rgba(255,233,240,.2)}
+.atelier-specs div{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,233,240,.11);font-size:10px}
+.atelier-specs div:last-child{border:0}.atelier-specs small{font-size:8px;letter-spacing:1.4px;color:rgba(255,233,240,.5)}.atelier-specs b{font-weight:400;color:#ffe8ee}
+.atelier-price-row{display:flex;align-items:baseline;gap:12px;margin-top:20px}.atelier-price-row strong{font:400 25px var(--serif);color:#ffe0e9;direction:ltr}.atelier-price-row small{font-size:9px;color:rgba(255,233,240,.55)}
+.atelier-add{margin-top:17px;border:0;border-bottom:1px solid #efb4c8;padding:0 0 7px;background:none;color:#fff2f5;font:500 10px var(--sans);letter-spacing:1.1px;cursor:pointer}
+.atelier-add span{color:#efb4c8;margin-right:8px;font-size:15px}
+.atelier-detail-footer{display:flex;align-items:center;justify-content:space-between;margin-top:38px;gap:8px}
+.atelier-back{border:0;background:none;color:rgba(255,235,241,.82);font:10px var(--sans);padding:8px 0;cursor:pointer}
+.atelier-arrows{display:flex;align-items:center;gap:8px;direction:ltr}
+.atelier-arrows button{width:28px;height:28px;border:1px solid rgba(255,233,240,.28);border-radius:50%;background:transparent;color:#fff0f4;font-size:18px;line-height:1;cursor:pointer;transition:.2s}
+.atelier-arrows button:hover{border-color:#f0b4c8;color:#f0b4c8}
+.atelier-arrows span{font:9px var(--sans);letter-spacing:1px;color:rgba(255,235,241,.55);min-width:45px;text-align:center}
+.atelier-hero.is-open .atelier-intro,.atelier-hero.is-open .atelier-index,.atelier-hero.is-open .atelier-hint,.atelier-hero.is-open .atelier-bottom-note{opacity:0;pointer-events:none;transition:opacity .3s}
+.atelier-hero.is-open .atelier-niche:not(.selected){filter:brightness(.32) blur(2px);opacity:.55}
+.atelier-hero.is-open .atelier-niche.selected{box-shadow:inset 0 0 38px rgba(255,209,224,.3),0 0 38px rgba(241,162,190,.34),0 22px 50px #0008}
+.atelier-hero.is-open .atelier-niche.selected .atelier-niche-label{opacity:0}
+.atelier-fly{position:fixed;z-index:100;pointer-events:none;border-radius:50%;overflow:hidden;border:1px solid rgba(255,235,241,.5);box-shadow:0 10px 35px #0008}
+.atelier-fly img{width:100%;height:100%;object-fit:cover}
+#cartCount.bump{animation:cartBump .48s ease}
+@keyframes cartBump{0%,100%{transform:scale(1)}35%{transform:scale(1.45)}65%{transform:scale(.92)}}
+.cart-market.pulse{animation:bagPulse .42s ease}
+@keyframes bagPulse{0%,100%{transform:scale(1)}30%{transform:scale(.93)}65%{transform:scale(1.05)}}
+@media(max-width:820px){
+ .atelier-hero{height:720px;min-height:690px;margin:10px 9px 0;border-radius:12px}
+ .atelier-topline{top:22px;left:20px;right:20px}
+ .atelier-intro h1{font-size:34px;margin:10px 0 6px}
+ .atelier-intro p{font-size:10px;max-width:230px}
+ .atelier-index{font-size:7px;gap:5px}.atelier-index b{font-size:12px}
+ .atelier-niches{left:7%;right:7%;top:25%;height:40%;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:15px 10px}
+ .atelier-niche:nth-child(1),.atelier-niche:nth-child(2){grid-column:span 3}
+ .atelier-niche:nth-child(3),.atelier-niche:nth-child(4),.atelier-niche:nth-child(5){grid-column:span 2}
+ .atelier-niche{padding:5px;border-radius:4px}
+ .atelier-niche-label{top:calc(100% + 8px)}
+ .atelier-niche-label b{font-size:13px}.atelier-niche-label small{font-size:7px;margin-top:3px}
+ .atelier-hint{bottom:42px;font-size:9px}
+ .atelier-bottom-note{bottom:15px;font-size:6px;letter-spacing:1px}
+ .atelier-detail{left:20px;right:20px;top:auto;bottom:28px;width:auto;transform:translateY(15px);padding:15px 16px 13px;border:1px solid rgba(255,223,233,.16);border-radius:10px;background:linear-gradient(140deg,rgba(38,20,29,.92),rgba(20,12,17,.94));backdrop-filter:blur(12px)}
+ .atelier-detail.on{transform:translateY(0)}
+ .atelier-detail-kicker{font-size:8px}
+ .atelier-detail h2{font-size:31px;margin:8px 0}
+ .atelier-detail p{font-size:10px;line-height:1.75;max-width:none}
+ .atelier-specs{display:none}
+ .atelier-price-row{margin-top:9px}.atelier-price-row strong{font-size:21px}
+ .atelier-add{margin-top:9px;font-size:9px}
+ .atelier-detail-footer{margin-top:12px}
+ .atelier-back{font-size:9px;min-height:34px}
+ .atelier-arrows button{width:32px;height:32px}
+ .atelier-hero.is-open .atelier-niches{top:16%;height:34%}
+ .atelier-hero.is-open .atelier-niche:not(.selected){opacity:.14;filter:brightness(.25) blur(2px)}
+ .atelier-hero.is-open .atelier-floor{opacity:.15}
+}
+@media(max-width:390px){
+ .atelier-hero{height:700px;min-height:680px}
+ .atelier-intro h1{font-size:30px}
+ .atelier-niches{top:27%;height:37%;gap:12px 8px}
+ .atelier-detail{left:12px;right:12px;bottom:18px;padding:12px}
+ .atelier-detail h2{font-size:28px}
+}
+@media(prefers-reduced-motion:reduce){
+ .atelier-camera,.atelier-niche,.atelier-niche-label,.atelier-detail,.atelier-hero *{transition-duration:0s!important;animation-duration:0s!important;scroll-behavior:auto!important}
+}
+
+
+/* Dedicated LUNÉRA shop page */
+.shop-layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:22px;align-items:start}
+.shop-sidebar{background:#fffafb;border:1px solid #f0dfe6;border-radius:13px;padding:19px;position:sticky;top:18px}
+.shop-sidebar h3{font-size:14px;margin:0 0 16px}.shop-filter-group{padding:15px 0;border-top:1px solid #f2e4e9}.shop-filter-group:first-of-type{border-top:0;padding-top:0}.shop-filter-group strong{display:block;font-size:11px;margin-bottom:11px}.shop-check{display:flex;align-items:center;gap:8px;font-size:11px;color:#806a74;margin:10px 0;cursor:pointer}.shop-check input{accent-color:#9b5873;width:15px;height:15px}.shop-price-inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px}.shop-price-inputs input,.shop-search-input{width:100%;min-width:0;border:1px solid #efd9e2;border-radius:7px;background:#fff5f8;padding:10px;font:11px var(--sans);color:#49313b}.shop-price-inputs label{font-size:9px;color:#927b84}.shop-price-inputs label input{display:block;margin-top:5px}.shop-clear{width:100%;border:1px solid #e8c5d3;background:#fff5f8;color:#8b5069;border-radius:7px;padding:10px;font:11px var(--sans)}
+.shop-results{min-width:0}.shop-toolbar{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:15px;background:#fffafb;border:1px solid #f0dfe6;border-radius:10px;padding:12px 15px}.shop-toolbar small{font-size:10px;color:#927b84}.shop-toolbar select{border:1px solid #efd9e2;border-radius:7px;background:#fff5f8;padding:9px 11px;color:#49313b;font:11px var(--sans)}.shop-mobile-filter{display:none}.shop-products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.shop-products .product-card{padding:9px}.shop-products .product-image{height:245px}.shop-products .product-title{min-height:38px}.shop-breadcrumb{font-size:10px;color:#a18490;margin-bottom:14px}.shop-breadcrumb a{color:#8b5069}.shop-empty{grid-column:1/-1;background:#fffafb;border:1px dashed #e6c6d3;border-radius:12px;text-align:center;padding:45px 15px;color:#927b84;font-size:12px}
+.product-detail-page{display:grid;grid-template-columns:1fr 1fr;gap:38px;background:#fffafb;border:1px solid #f0dfe6;border-radius:16px;padding:22px}.product-detail-page>img{width:100%;height:520px;object-fit:cover;border-radius:11px;background:#f9edf1}.product-detail-copy{padding:20px 10px}.product-detail-copy h1{font-size:25px;margin:12px 0}.product-detail-copy p{font-size:12px;line-height:2.2;color:#927b84}.detail-price{font-size:22px;color:#704456;font-weight:700;margin:22px 0}.detail-actions{display:flex;gap:10px;flex-wrap:wrap}.detail-actions button{padding:12px 18px;border-radius:8px;border:1px solid #e8c5d3;background:#fff5f8;color:#8b5069}.detail-actions .primary{background:#8b5069;color:white;border:0}
+@media(max-width:900px){.shop-products{grid-template-columns:repeat(2,minmax(0,1fr))}.shop-products .product-image{height:220px}}
+@media(max-width:650px){.shop-layout{grid-template-columns:1fr;gap:12px}.shop-sidebar{position:static;padding:13px}.shop-sidebar .shop-filter-group{padding:10px 0}.shop-sidebar h3{margin-bottom:8px}.shop-filter-group strong{margin-bottom:7px}.shop-check{display:inline-flex;margin:5px 12px 5px 0}.shop-price-inputs{max-width:320px}.shop-products{gap:9px}.shop-products .product-card{padding:7px}.shop-products .product-image{height:165px}.shop-toolbar{padding:9px 10px}.shop-toolbar small{font-size:9px}.shop-toolbar select{font-size:9px;padding:8px}.shop-mobile-filter{display:block}.product-detail-page{grid-template-columns:1fr;gap:15px;padding:12px}.product-detail-page>img{height:340px}.product-detail-copy{padding:5px}.product-detail-copy h1{font-size:20px}}
+
+
+
+/* LUNÉRA mobile app experience */
+:root{--app-blush:#fff7f9;--app-rose:#b96f83;--app-ink:#382b2e;--app-line:#f0e4e8}
+html{scroll-padding-top:90px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body,button,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button,a,input,select,textarea{touch-action:manipulation}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #bd7d91;outline-offset:3px}
+img{max-width:100%}
+@media(max-width:650px){
+ body{background:#faf8f7;padding-bottom:calc(76px + env(safe-area-inset-bottom));font-size:14px;overscroll-behavior-y:contain}
+ .announcement{font-size:10px;padding:8px 10px;line-height:1.6}
+ .market-header{position:sticky;top:0;z-index:30;padding:0 13px;box-shadow:0 4px 18px rgba(58,39,43,.045)}
+ .market-top{min-height:64px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;padding:8px 0}
+ .market-header .brand{gap:7px;min-width:0}.market-header .brand-name{font-size:18px;letter-spacing:1.4px}.market-header .brand-sub{font-size:6px;letter-spacing:.8px}.market-header .brand-mark{width:32px;height:32px;font-size:16px}
+ .market-header .menu-btn{display:grid;width:38px;height:38px;border:0;background:#f8eff1;border-radius:12px;color:#795565;font-size:17px;order:0}
+ .market-search{grid-column:1/-1;grid-row:2;height:42px;max-width:none;border:1px solid #f0e6e8;border-radius:12px;background:#faf7f7;padding:0 13px}
+ .market-search input{font-size:12px;min-width:0}.market-search span{font-size:22px}
+ .market-actions{grid-column:3;grid-row:1;margin:0;gap:0}.market-actions .login-btn{display:none}.cart-market{font-size:0;width:39px;height:39px;padding:0;border:0;border-radius:12px;display:grid;place-items:center;background:#49352a}
+ .cart-market:before{content:'♧';font-size:20px;color:#fff}.cart-market .cart-count{font-size:9px;top:-5px;left:-5px;width:18px;height:18px}
+ .market-nav{display:none}
+ .market-hero{margin:10px 10px 0;border-radius:15px;padding:22px 17px 12px;box-shadow:0 5px 20px #684a350d}
+ .market-benefits{margin:10px 10px 0;border-radius:14px;grid-template-columns:repeat(2,minmax(0,1fr));padding:12px 8px}
+ .section{padding:27px 13px;margin:0 auto}
+ .section-head{margin-bottom:15px;gap:7px}
+ .section-title{font-size:19px;line-height:1.5}.section-desc{font-size:10px;line-height:1.8}
+ .category{border-radius:13px;overflow:hidden}.category-grid{gap:10px}
+ .product-grid,.shop-products,.route-products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .product-card{background:#fff;border:1px solid #f0e9e9;border-radius:13px;padding:7px;overflow:hidden;box-shadow:0 3px 12px rgba(57,37,43,.035)}
+ .product-card:hover{transform:none}.product-image,.shop-products .product-image{height:auto;aspect-ratio: .88;border-radius:9px;overflow:hidden}
+ .product-image img{object-fit:cover}.product-card:hover .product-image img{transform:none}
+ .product-info{padding:10px 3px 3px}.product-title{font-size:11px;line-height:1.8;min-height:38px}.product-meta{font-size:10px}.price{font-size:12px}
+ .quick-view{display:none}.heart{width:34px;height:34px;top:8px;left:8px;font-size:18px;box-shadow:0 2px 9px #392a2415}
+ .add-product{width:100%;min-height:39px;border-radius:9px;font-size:10px;padding:9px 7px}
+ .filter,.gift-option,.shop-clear,.shop-toolbar select{min-height:38px;font-size:10px}
+ .shop-layout{display:block}.shop-sidebar{border-radius:14px;box-shadow:0 3px 14px #4b303009}.shop-toolbar{position:sticky;top:119px;z-index:12;border-radius:12px;box-shadow:0 3px 12px #4b30300a}
+ .shop-products .product-card{padding:7px}.shop-products .product-image{height:auto;aspect-ratio:.88}
+ .product-detail-page{border-radius:15px;box-shadow:0 4px 18px #4b30300a}.product-detail-page>img{height:auto;aspect-ratio:1/1;max-height:420px;border-radius:12px}
+ .product-detail-copy h1{font-size:21px;line-height:1.7}.detail-price{font-size:21px}.detail-actions{display:grid;grid-template-columns:1fr;gap:9px}.detail-actions button{min-height:46px;border-radius:11px}
+ .route-view{min-height:55vh;padding:0 12px;margin:17px auto 28px}.route-head h1{font-size:22px;line-height:1.6}.route-head p{font-size:11px;line-height:1.9}
+ .route-panel{border-radius:15px;padding:16px;box-shadow:0 4px 18px #4b30300a}.route-primary{min-height:46px;border-radius:11px}
+ .gift-studio,.gift-form{border-radius:14px}.gift-option{padding:9px 12px}
+ .wishlist-section{border-radius:14px}.wishlist-grid{gap:10px}.wish-card{border-radius:12px;padding:8px}.wish-card img{height:auto;aspect-ratio:1.1;border-radius:8px}
+ .story-image{border-radius:12px;overflow:hidden}.story-image img{border-radius:12px}
+ .newsletter{padding:42px 18px}.email-form{max-width:100%}.email-form input{font-size:13px;min-height:42px}
+ footer{padding:34px 18px 22px}.footer-links{gap:25px}.footer-links a{padding:5px 0;font-size:11px}
+ .cart-drawer{width:min(430px,100vw);padding:20px 17px calc(18px + env(safe-area-inset-bottom));border-radius:18px 0 0 18px}.cart-item{gap:11px}.cart-item img{width:76px;height:82px;border-radius:9px}.qty button{width:30px;height:30px}.checkout{min-height:48px;border-radius:11px}
+ .modal{width:calc(100vw - 22px);border-radius:16px;overflow:auto}.modal img{height:220px}.modal-copy{padding:20px}.modal-copy .primary{width:100%;min-height:46px;border-radius:10px}
+ .toast{bottom:calc(86px + env(safe-area-inset-bottom));max-width:calc(100vw - 32px);width:max-content;text-align:center;border-radius:12px;line-height:1.7}
+ .mobile-nav{width:min(330px,88vw);padding:24px 22px calc(25px + env(safe-area-inset-bottom));border-radius:0 0 0 18px}.mobile-nav a{min-height:48px;display:flex;align-items:center;font-size:13px}
+ .mobile-bottom-nav{position:fixed;z-index:32;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));height:64px;display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:5px 7px;background:rgba(255,255,255,.94);border:1px solid rgba(233,218,224,.9);border-radius:19px;box-shadow:0 8px 30px rgba(63,39,48,.13);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+ .mobile-bottom-nav a{height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#9a858c;border-radius:13px;font-size:9px;line-height:1.2;transition:background .2s,color .2s,transform .2s}
+ .mobile-bottom-nav a .mb-icon{font-size:19px;line-height:1.1}.mobile-bottom-nav a.active{background:#f8edf1;color:#92576c;font-weight:700}.mobile-bottom-nav a:active{transform:scale(.94)}
+ .mobile-bottom-nav .mb-count{position:absolute;margin:-28px -17px 0 0;background:#b96f83;color:white;border-radius:20px;min-width:15px;height:15px;padding:0 4px;font:9px var(--sans);display:grid;place-items:center}
+ .mobile-bottom-nav a{position:relative}
+}
+@media(min-width:651px){.mobile-bottom-nav{display:none}}
+@media(prefers-reduced-motion:reduce){.mobile-bottom-nav *{transition:none!important}}
+
+/* LUNÉRA mobile product purchase dock and account area */
+.mobile-product-dock{display:none}
+.account-wrap{max-width:920px;margin:0 auto;padding:8px 16px 35px}
+.account-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:17px;background:#fff;border:1px solid #f0dfe6;border-radius:17px;margin-bottom:14px}
+.account-profile-select{display:flex;align-items:center;gap:11px;min-width:0}
+.account-avatar{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#f6dce5,#ead0d9);color:#87566a;font-size:22px;flex:none}
+.account-profile-select strong{display:block;font-size:13px}.account-profile-select small{display:block;color:#9b858e;font-size:10px;margin-top:4px}
+.account-profile-select select{max-width:125px;border:1px solid #ead5dd;border-radius:9px;padding:8px;background:#fffafb;color:#76505e;font:11px var(--sans)}
+.account-status-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:14px 0}
+.account-status{background:#fff;border:1px solid #f0e2e7;border-radius:13px;padding:14px 8px;text-align:center;color:#76505e}
+.account-status b{display:block;font-size:20px;margin-bottom:5px}.account-status span{font-size:10px;color:#8f7a82}
+.account-menu{background:#fff;border:1px solid #f0e2e7;border-radius:16px;overflow:hidden}
+.account-menu a{min-height:62px;padding:12px 17px;display:flex;align-items:center;gap:13px;border-bottom:1px solid #f2e8eb;color:#59434c;font-size:13px}
+.account-menu a:last-child{border-bottom:0}.account-menu a .acc-ico{width:32px;height:32px;border-radius:10px;background:#fff2f6;display:grid;place-items:center;color:#9b6077;font-size:17px}.account-menu a .acc-arrow{margin-right:auto;color:#ad929c;font-size:19px}
+.account-panel{background:#fff;border:1px solid #f0e2e7;border-radius:16px;padding:18px;margin-top:14px}
+.account-panel h2{font-size:17px;margin:0 0 15px}.account-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.account-field label{display:block;font-size:11px;color:#927c85;margin-bottom:7px}.account-field input{width:100%;height:45px;border:1px solid #ead8df;border-radius:10px;padding:0 12px;background:#fffafb;font:13px var(--sans);color:#59434c;outline:none}.account-field input:focus{border-color:#b77c91;box-shadow:0 0 0 3px #f7eaf0}.account-primary{width:100%;min-height:48px;border:0;border-radius:11px;background:#a65f78;color:white;font:600 13px var(--sans);margin-top:14px}
+.account-login{max-width:470px;margin:25px auto;background:#fff;border:1px solid #f0dfe6;border-radius:18px;padding:22px}.account-login h2{margin:0 0 8px;font-size:20px}.account-login p{font-size:12px;color:#927e86;line-height:2;margin:0 0 18px}.account-order-empty{padding:24px;text-align:center;color:#927e86;font-size:12px}
+.product-route-active .mobile-bottom-nav{display:none!important}
+@media(max-width:700px){body.product-route-active{padding-bottom:calc(94px + env(safe-area-inset-bottom))}.product-route-active .product-detail-shell{padding-bottom:10px}.product-route-active .detail-actions{display:none}.mobile-product-dock{position:fixed;display:flex;z-index:38;left:0;right:0;bottom:0;padding:11px 14px calc(11px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #f0dfe6;box-shadow:0 -8px 25px rgba(80,45,58,.09);align-items:center;gap:12px;backdrop-filter:blur(16px)}.mobile-product-dock .dock-price{min-width:112px;font-size:13px;font-weight:800;color:#59434c}.mobile-product-dock .dock-price small{display:block;font-size:9px;color:#9b858e;font-weight:400;margin-bottom:4px}.mobile-product-dock button{flex:1;min-height:51px;border:0;border-radius:12px;background:#a91445;color:#fff;font:700 13px var(--sans)}.account-status-grid{grid-template-columns:repeat(2,1fr)}.account-form-grid{grid-template-columns:1fr}.account-top{align-items:flex-start;flex-direction:column}.account-profile-select{width:100%;justify-content:space-between}}
+
+
+
+
+/* LUNÉRA original illustrated avatar collection */
+.account-avatar svg{width:100%;height:100%;display:block;border-radius:50%}.avatar-picker{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:12px 0 4px}.avatar-choice{border:2px solid #f0e2e7;background:#fffafb;border-radius:16px;padding:7px;display:grid;place-items:center;gap:6px;min-height:94px;color:#76505e;font:11px var(--sans)}.avatar-choice svg{width:54px;height:54px;border-radius:50%}.avatar-choice.selected{border-color:#a65f78;background:#fbedf2;box-shadow:0 0 0 3px #f7e7ed}.avatar-help{font-size:11px;color:#927c85;line-height:1.9;margin:0 0 8px}
+@media(max-width:420px){.avatar-picker{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Additional dedicated LUNÉRA pages */
+.checkout-layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.8fr);gap:18px;align-items:start}.checkout-line{display:flex;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.checkout-line img{width:82px;height:82px;object-fit:cover;border-radius:10px}.checkout-line-copy{flex:1}.checkout-line-copy p{color:var(--muted);font-size:12px}.checkout-total{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding:17px 0;margin-top:12px;font-size:14px}.checkout-total strong{font-size:18px;color:#8b5069}.checkout-summary h3,.route-form h3{margin-top:0}.summary-line{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);font-size:11px}.summary-line b{white-space:nowrap}.muted-note{display:block;color:var(--muted);font-size:10px;margin-top:13px}.info-copy{max-width:850px;margin:0 auto;white-space:normal}.info-copy p{line-height:2.2;padding-bottom:10px;border-bottom:1px solid var(--line)}.inline-primary{display:inline-block;margin-top:12px;text-decoration:none}.route-form textarea{font:12px var(--sans);resize:vertical}.route-form label{font-size:11px;color:var(--muted)}@media(max-width:700px){.checkout-layout{grid-template-columns:1fr}.checkout-summary{order:-1}.checkout-line img{width:70px;height:70px}.route-view{padding-bottom:26px}}
+
+/* Dedicated product detail page */
+.product-detail-shell{max-width:1180px;margin:0 auto 55px;padding:0 clamp(14px,4vw,36px)}
+.product-detail-page{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(20px,4vw,54px);background:#fffafb;border:1px solid #f0dfe6;border-radius:20px;padding:clamp(14px,3vw,30px);box-shadow:0 12px 40px #6b40500b}
+.detail-gallery{min-width:0}.detail-main-image{height:540px;position:relative;overflow:hidden;border-radius:15px;background:#f4e8eb}.detail-main-image img{width:100%;height:100%;object-fit:cover}.detail-image-tag{position:absolute;top:15px;left:15px;background:#fffaf0e8;padding:8px 11px;font:9px var(--serif);letter-spacing:1.5px;color:#8c6271;direction:ltr}
+.detail-thumbs{display:flex;gap:9px;margin-top:12px}.detail-thumb{width:70px;height:76px;padding:3px;border:1px solid #ead4dc;border-radius:9px;background:#fff}.detail-thumb.active{border:2px solid #b77c91}.detail-thumb img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.product-detail-copy{padding:10px 4px}.product-detail-copy h1{font-size:clamp(23px,3vw,34px);line-height:1.7;margin:12px 0}.detail-rating{display:flex;align-items:center;gap:10px}.detail-rating span{color:#bd9360;letter-spacing:2px}.detail-rating small{color:#9a858b;font-size:10px}.detail-price{font-size:25px;color:#704456;font-weight:800;margin:20px 0 9px}.detail-stock{display:flex;align-items:center;gap:8px;color:#59836b;font-size:11px}.detail-stock i{width:7px;height:7px;border-radius:50%;background:#6eaa80;box-shadow:0 0 0 4px #6eaa801c}.detail-description{font-size:12px;line-height:2.2;color:#8e7a82;margin:20px 0 24px}.detail-option-block{border-top:1px solid #f0e2e7;padding:17px 0}.detail-option-block>strong{font-size:12px;display:block;margin-bottom:12px}.detail-color-options{display:flex;gap:12px;flex-wrap:wrap}.detail-color{border:1px solid transparent;background:transparent;border-radius:10px;padding:7px 10px;display:flex;align-items:center;gap:8px;color:#705b63}.detail-color span{width:22px;height:22px;border-radius:50%;background:var(--swatch);border:2px solid white;box-shadow:0 0 0 1px #d9c7cd}.detail-color.selected{border-color:#c58d9f;background:#fff4f7}.detail-color small{font-size:10px}.selected-color-note{font-size:10px;color:#9b858e;margin-top:10px}.selected-color-note b{color:#76505e}.detail-quantity{display:inline-flex;align-items:center;border:1px solid #ead5dd;border-radius:10px;overflow:hidden;background:#fff}.detail-quantity button{border:0;background:#fff4f7;color:#81576a;width:39px;height:38px;font-size:19px}.detail-quantity output{min-width:42px;text-align:center;font-size:12px}.detail-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}.detail-actions .detail-add-btn{flex:1;min-height:48px;background:#8b5069;border:0;color:white;border-radius:10px}.detail-actions .detail-wish-btn{min-height:48px;padding:0 17px;border:1px solid #e8c5d3;background:#fff5f8;color:#8b5069;border-radius:10px}.detail-delivery-note{font-size:10px;color:#987f88;margin-top:18px}.detail-delivery-note span{padding:0 7px;color:#d0a6b4}
+.detail-information{background:#fffafb;border:1px solid #f0dfe6;border-radius:18px;padding:25px;margin-top:20px}.detail-info-heading span{font:9px var(--serif);letter-spacing:2px;color:#b58a62;direction:ltr}.detail-info-heading h2{font-size:20px;margin:8px 0}.detail-info-heading p,.detail-care p{font-size:11px;line-height:2;color:#927e86}.detail-spec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 20px;margin-top:18px}.detail-spec{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid #f1e5e9;font-size:11px}.detail-spec small{color:#9b858e}.detail-spec b{font-weight:600;color:#6b505b}.detail-care{margin-top:20px;padding:17px;background:#fff5f7;border-radius:12px}.detail-care h3{font-size:13px;margin:0 0 7px}.detail-related-head{display:flex;justify-content:space-between;align-items:center;margin:28px 0 14px}.detail-related-head h2{font-size:18px}.detail-related-head a{font-size:10px;color:#986a7b}
+@media(max-width:700px){.product-detail-shell{padding:0 12px;margin-bottom:35px}.product-detail-page{grid-template-columns:1fr;gap:13px;padding:10px;border-radius:15px}.detail-main-image{height:auto;aspect-ratio:1/1;max-height:430px}.product-detail-copy{padding:5px 4px}.product-detail-copy h1{font-size:22px;margin:8px 0}.detail-price{font-size:23px;margin:14px 0 7px}.detail-description{margin:14px 0 17px}.detail-option-block{padding:14px 0}.detail-actions{position:sticky;bottom:calc(68px + env(safe-area-inset-bottom));z-index:12;background:#fffafb;padding:9px 0 5px}.detail-actions .detail-add-btn{min-height:50px}.detail-information{padding:17px;margin-top:14px}.detail-spec-grid{grid-template-columns:1fr}.detail-spec{padding:11px 0}.detail-related-head h2{font-size:15px}}
+
+</style>
+</head>
+<body>
+<div class="grain"></div>
+<div class="announcement">ارسال رایگان برای سفارش‌های بالای <b>۱,۵۰۰,۰۰۰ تومان</b> · جزئیات کوچک، حس‌های بزرگ</div>
+<header class="market-header">
+ <div class="market-top">
+  <button class="icon-btn menu-btn" aria-label="منو" onclick="openMenu()">☰</button>
+  <a class="brand" href="lunera-pink-atelier.html"><span class="brand-mark">L</span><span><span class="brand-name">LUNÉRA</span><span class="brand-sub">THE ART OF LITTLE DETAILS</span></span></a>
+  <label class="market-search"><span>⌕</span><input id="siteSearch" type="search" placeholder="جستجو در میان زیورآلات و اکسسوری‌ها..." onkeydown="if(event.key==='Enter'){navigatePage('shop',{q:this.value.trim()})}" /></label>
+  <div class="market-actions"><button class="login-btn" onclick="toast('ورود و ثبت‌نام در نسخه نهایی فعال می‌شود.')">ورود | ثبت‌نام</button><button class="cart-market" onclick="openCart()">سبد خرید <span class="cart-count" id="cartCount">0</span></button></div>
+ </div>
+ <nav class="market-nav"><a href="lunera-pink-atelier.html">خانه</a><a href="lunera-pink-atelier.html?page=categories">دسته‌بندی کالاها</a><a href="lunera-pink-atelier.html?page=shop">همه محصولات</a><a href="lunera-pink-atelier.html?page=new-arrivals">تازه‌رسیده‌ها</a><a href="lunera-pink-atelier.html?page=gift">ست هدیه‌ساز</a><a href="lunera-pink-atelier.html?page=wishlist">لیست علاقه‌مندی‌ها</a><a href="lunera-pink-atelier.html?page=about">درباره لونرا</a><span>ارسال رایگان برای سفارش‌های منتخب</span></nav>
+</header>
+<main id="home">
+<section class="atelier-hero" id="atelierHero" aria-label="ویترین تعاملی لونرا">
+ <div class="atelier-topline">
+  <div class="atelier-intro">
+   <div class="atelier-kicker">LUNÉRA · THE PINK ATELIER</div>
+   <h1>زیبایی را <em>از نزدیک</em> ببین.</h1>
+   <p>روی هر ویترین بزن و جزئیات انتخابت را کشف کن.</p>
+  </div>
+  <div class="atelier-index"><span>THE COLLECTION</span><b>01 — 05</b></div>
+ </div>
+ <div class="atelier-stage" id="atelierStage">
+  <div class="atelier-camera" id="atelierCamera">
+   <div class="atelier-wall"></div>
+   <div class="atelier-niches" id="atelierNiches" aria-label="محصولات منتخب لونرا"></div>
+   <div class="atelier-floor"></div>
+  </div>
+  <div class="atelier-hint">برای دیدن جزئیات، یک محصول را انتخاب کن <span>✧</span></div>
+  <section class="atelier-detail" id="atelierDetail" aria-live="polite">
+   <div class="atelier-detail-kicker" id="atelierDetailKicker"></div>
+   <h2 id="atelierDetailName"></h2>
+   <p id="atelierDetailDesc"></p>
+   <div class="atelier-specs">
+    <div><small>جنس</small><b id="atelierMaterial">آلیاژ باکیفیت</b></div>
+    <div><small>سبک</small><b id="atelierStyle">ظریف و روزمره</b></div>
+    <div><small>شناسه</small><b id="atelierNumber">LN-01</b></div>
+   </div>
+   <div class="atelier-price-row"><strong id="atelierPrice"></strong><small>قیمت نهایی محصول</small></div>
+   <button class="atelier-add" id="atelierAdd">افزودن به سبد خرید <span>↗</span></button>
+   <div class="atelier-detail-footer">
+    <button class="atelier-back" id="atelierBack">← بازگشت به ویترین</button>
+    <div class="atelier-arrows">
+     <button id="atelierPrev" aria-label="محصول قبلی">‹</button>
+     <span id="atelierCounter">01 / 05</span>
+     <button id="atelierNext" aria-label="محصول بعدی">›</button>
+    </div>
+   </div>
+  </section>
+ </div>
+ <div class="atelier-bottom-note"><span>CURATED DETAILS · MADE TO BE YOURS</span><span>SCROLL TO EXPLORE ↓</span></div>
+</section>
+ <section class="market-benefits"><div><b>✧</b><strong>ارسال مطمئن</strong><small>بسته‌بندی ایمن سفارش‌ها</small></div><div><b>♡</b><strong>انتخاب‌های خاص</strong><small>جزئیات برای سلیقه‌های متفاوت</small></div><div><b>◇</b><strong>خرید آسان</strong><small>فرآیند سفارش ساده و سریع</small></div><div><b>🎁</b><strong>آماده برای هدیه</strong><small>انتخاب و ساخت ست هدیه</small></div></section>
+<section class="section reveal" id="categories">
+ <div class="section-head"><div><div class="section-kicker">EXPLORE THE WORLD</div><h2 class="section-title">خرید بر اساس دسته‌بندی</h2></div><p class="section-desc">دسته‌بندی موردنظرت را انتخاب کن</p></div>
+ <div class="category-grid">
+  <div class="category" onclick="filterProducts('necklace')"><img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=650&q=75" alt="گردنبند"><div class="category-label"><small>DELICATE LAYERS</small><strong>Necklaces</strong></div></div>
+  <div class="category" onclick="filterProducts('earring')"><img src="https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=650&q=75" alt="گوشواره"><div class="category-label"><small>THE PERFECT PAIR</small><strong>Earrings</strong></div></div>
+  <div class="category" onclick="filterProducts('bracelet')"><img src="https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=650&q=75" alt="دستبند"><div class="category-label"><small>GOLDEN TOUCH</small><strong>Bracelets</strong></div></div>
+  <div class="category" onclick="filterProducts('hair')"><img src="https://images.unsplash.com/photo-1590548784585-643d2b9f2925?auto=format&fit=crop&w=650&q=75" alt="اکسسوری مو"><div class="category-label"><small>FINISHING TOUCH</small><strong>Hair pieces</strong></div></div>
+ </div>
+</section>
+<section class="section reveal" id="giftStudio">
+ <div class="section-head"><div><div class="section-kicker">A GIFT, CURATED BY YOU</div><h2 class="section-title">A little box of happiness.</h2></div><p class="section-desc">یک هدیه، با سلیقه‌ی تو چیده می‌شود</p></div>
+ <div class="gift-studio">
+  <div class="gift-intro"><div class="section-kicker">THE LUNÉRA GIFT STUDIO</div><h3>Make it<br><em>meaningful.</em></h3><p>برای کسی که دوستش داری، یک ترکیب کوچک و خاص بساز. سلیقه و بودجه را انتخاب کن تا چند پیشنهاد هماهنگ کنار هم بچینیم.</p><span class="text-link">THOUGHTFUL DETAILS, ALWAYS</span></div>
+  <div class="gift-form">
+   <div class="gift-field"><label>حال‌وهوای هدیه</label><div class="gift-options" id="giftStyle"><button class="gift-option active" data-style="soft">ظریف و مینیمال</button><button class="gift-option" data-style="glam">درخشان و چشمگیر</button><button class="gift-option" data-style="daily">روزمره و کاربردی</button></div></div>
+   <div class="gift-field"><label>بودجه‌ی موردنظرت</label><div class="gift-options" id="giftBudget"><button class="gift-option active" data-budget="500000">تا ۵۰۰ هزار</button><button class="gift-option" data-budget="1000000">تا ۱ میلیون</button><button class="gift-option" data-budget="1500000">تا ۱.۵ میلیون</button></div></div>
+   <button class="primary gift-submit" onclick="buildGiftSet()">چیدن ست پیشنهادی ✧</button>
+   <div class="gift-result" id="giftResult" aria-live="polite"></div>
+  </div>
+ </div>
+</section>
+<section class="section products-section" id="new">
+ <div class="section-head"><div><div class="section-kicker">منتخب لونرا</div><h2 class="section-title">محصولات لونرا</h2></div><p class="section-desc">انتخاب‌هایی برای درخشش روزمره</p></div>
+ <div class="filters"><button class="filter active" data-filter="all">همه</button><button class="filter" data-filter="necklace">گردنبند</button><button class="filter" data-filter="earring">گوشواره</button><button class="filter" data-filter="bracelet">دستبند</button><button class="filter" data-filter="hair">اکسسوری مو</button></div>
+ <div class="product-grid" id="productGrid"></div>
+</section>
+<section class="section wishlist-section reveal" id="wishlist">
+ <div class="wishlist-head"><div><div class="section-kicker">YOUR LITTLE WISHES</div><h2 class="section-title">Saved with love.</h2><p>چیزهایی که دوست داری، یک‌جا نگه دار.</p></div><div class="wishlist-tools"><button class="filter" onclick="shareWishlist()">کپی فهرست آرزوها</button><button class="filter" onclick="clearWishlist()">پاک‌کردن فهرست</button></div></div>
+ <div class="wishlist-grid" id="wishlistGrid"><div class="wishlist-empty">هنوز چیزی به آرزوهات اضافه نکردی. روی قلب محصولات بزن تا اینجا ذخیره شوند. ♡</div></div>
+</section>
+<section class="section story reveal" id="story">
+ <div class="story-image"><img src="https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=800&q=78" alt="جزئیات زیورآلات"></div>
+ <div class="story-copy"><div class="section-kicker">A NOTE FROM LUNÉRA</div><h2 class="section-title">Made to feel like you.</h2><p>لونرا از یک فکر ساده شروع شد: زیبایی همیشه در چیزهای بزرگ نیست. گاهی در برق آرام یک گوشواره، در زنجیری ظریف یا در انتخاب کوچکی است که فقط خودت دلیل دوست‌داشتنش را می‌دانی.</p><p>اینجا قرار است جزئیات، قصه‌ی استایل تو را کامل کنند.</p><a class="primary" href="#categories">دنیای لونرا</a></div>
+</section>
+<section class="quote-band"><p>“Elegance is in the details.”</p><small>THE LUNÉRA MOOD</small></section>
+<section class="newsletter"><div class="section-kicker">A LITTLE NOTE IN YOUR INBOX</div><h2>Stay in the glow.</h2><p>از مجموعه‌های تازه و اتفاق‌های لونرا باخبر شو.</p><form class="email-form" onsubmit="event.preventDefault();toast('به‌زودی خبرهای لونرا را همین‌جا دریافت می‌کنی ✨')"><input type="email" placeholder="ایمیل تو..." required><button>عضویت ←</button></form></section>
+</main>
+<div id="routeView" class="route-view"></div>
+<footer><div class="footer-top"><div class="footer-brand"><a class="brand" href="lunera-pink-atelier.html"><span class="brand-mark">L</span><span><span class="brand-name">LUNÉRA</span><span class="brand-sub">THE ART OF LITTLE DETAILS</span></span></a><p>جزئیات کوچک، درخشش‌های ماندگار. برای روزهایی که می‌خواهی خودت باشی.</p></div><div class="footer-links"><div><strong>دسترسی سریع</strong><a href="lunera-pink-atelier.html?page=categories">دسته‌بندی‌ها</a><a href="lunera-pink-atelier.html?page=shop&sort=new">محصولات جدید</a><a href="lunera-pink-atelier.html?page=gift">ست هدیه</a><a href="lunera-pink-atelier.html?page=wishlist">لیست آرزوها</a><a href="lunera-pink-atelier.html?page=about">درباره لونرا</a></div><div><strong>راهنما</strong><a href="lunera-pink-atelier.html?page=guide">راهنمای خرید</a><a href="lunera-pink-atelier.html?page=shipping">روش ارسال</a><a href="lunera-pink-atelier.html?page=returns">مرجوعی</a><a href="lunera-pink-atelier.html?page=faq">پرسش‌های متداول</a><a href="lunera-pink-atelier.html?page=terms">قوانین</a><a href="lunera-pink-atelier.html?page=privacy">حریم خصوصی</a><a href="lunera-pink-atelier.html?page=contact">ارتباط با ما</a></div></div></div><div class="copyright"><span>© 2026 LUNÉRA. ALL RIGHTS RESERVED.</span><span>MADE WITH A LITTLE SPARKLE ✧</span></div></footer>
+<div class="drawer-backdrop" id="drawerBackdrop" onclick="closeCart()"></div>
+<aside class="cart-drawer" id="cartDrawer"><div class="drawer-head"><h3>Your bag</h3><button class="close-btn" onclick="closeCart()">×</button></div><div class="cart-items" id="cartItems"></div><div class="cart-bottom"><div class="total"><span>جمع سبد خرید</span><strong id="cartTotal">۰ تومان</strong></div><button class="primary checkout" onclick="navigatePage('checkout')">ادامه و ثبت سفارش</button></div></aside>
+<div class="modal-backdrop" id="modalBackdrop" onclick="closeModal()"></div><div class="modal" id="productModal"><img id="modalImg" src="" alt=""><div class="modal-copy"><button class="modal-close" onclick="closeModal()">×</button><div class="section-kicker">LUNÉRA SELECTED</div><h3 id="modalTitle"></h3><div class="price" id="modalPrice"></div><p>یک انتخاب ظریف برای کامل‌کردن استایل روزمره؛ ساده، دوست‌داشتنی و همیشه قابل استفاده.</p><button class="primary" id="modalAdd">افزودن به سبد خرید</button></div></div>
+<div class="mobile-nav-back" id="mobileBack" onclick="closeMenu()"></div><nav class="mobile-nav" id="mobileNav"><button class="close-btn" onclick="closeMenu()">×</button><a class="brand" href="lunera-pink-atelier.html"><span class="brand-mark">L</span><span><span class="brand-name">LUNÉRA</span><span class="brand-sub">THE ART OF LITTLE DETAILS</span></span></a><a href="lunera-pink-atelier.html" onclick="closeMenu()">خانه</a><a href="lunera-pink-atelier.html?page=categories" onclick="closeMenu()">دسته‌بندی‌ها</a><a href="lunera-pink-atelier.html?page=shop" onclick="closeMenu()">همه محصولات</a><a href="lunera-pink-atelier.html?page=gift" onclick="closeMenu()">ست هدیه</a><a href="lunera-pink-atelier.html?page=wishlist" onclick="closeMenu()">آرزوها</a><a href="lunera-pink-atelier.html?page=about" onclick="closeMenu()">داستان لونرا</a><a href="lunera-pink-atelier.html?page=account" onclick="closeMenu()">حساب کاربری</a><a href="lunera-pink-atelier.html?page=contact" onclick="closeMenu()">تماس با ما</a></nav>
+<nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="ناوبری اصلی موبایل">
+ <a href="lunera-pink-atelier.html" data-mobile-page="home"><span class="mb-icon">⌂</span><span>خانه</span></a>
+ <a href="lunera-pink-atelier.html?page=categories" data-mobile-page="categories"><span class="mb-icon">▦</span><span>دسته‌ها</span></a>
+ <a href="lunera-pink-atelier.html?page=shop" data-mobile-page="shop"><span class="mb-icon">⌕</span><span>فروشگاه</span></a>
+ <a href="lunera-pink-atelier.html?page=wishlist" data-mobile-page="wishlist"><span class="mb-icon">♡</span><span>علاقه‌مندی</span></a>
+ <a href="lunera-pink-atelier.html?page=account" data-mobile-page="account"><span class="mb-icon">♙</span><span>حساب من</span></a>
+</nav>
+<div class="toast" id="toast"></div>
+<script>
+const products=[
+{id:1,name:'گردنبند هاله‌ی طلایی',cat:'necklace',price:485000,img:'https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=650&q=75',tag:'پرفروش'},
+{id:2,name:'گوشواره مروارید ماه',cat:'earring',price:395000,img:'https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=650&q=75',tag:'جدید'},
+{id:3,name:'دستبند زنجیری آوا',cat:'bracelet',price:520000,img:'https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=650&q=75',tag:'منتخب'},
+{id:4,name:'گیره موی صدفی',cat:'hair',price:285000,img:'https://images.unsplash.com/photo-1590548784585-643d2b9f2925?auto=format&fit=crop&w=650&q=75',tag:'جدید'},
+{id:5,name:'گردنبند لایه‌ای سلین',cat:'necklace',price:610000,img:'https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=650&q=75',tag:''},
+{id:6,name:'گوشواره حلقه‌ای مینی',cat:'earring',price:345000,img:'https://images.unsplash.com/photo-1611652022419-a9419f74343d?auto=format&fit=crop&w=650&q=75',tag:''},
+{id:7,name:'دستبند مرواریدی لیا',cat:'bracelet',price:430000,img:'https://images.unsplash.com/photo-1573408301185-9146fe634ad0?auto=format&fit=crop&w=650&q=75',tag:'منتخب'},
+{id:8,name:'کلیپس مینیمال رز',cat:'hair',price:260000,img:'https://images.unsplash.com/photo-1601924994987-69e26d50dc26?auto=format&fit=crop&w=650&q=75',tag:''}
+];
+let cart={};try{cart=JSON.parse(localStorage.getItem('lunera-cart')||'{}')}catch(e){cart={}}let activeFilter='all';let wishlist=[];let giftStyle='soft';let giftBudget=500000;let selectedColors={};try{wishlist=JSON.parse(localStorage.getItem('lunera-wishlist')||'[]')}catch(e){wishlist=[]}try{selectedColors=JSON.parse(localStorage.getItem('lunera-colors')||'{}')}catch(e){selectedColors={}}let detailQty=1;let accountUser={};try{accountUser=JSON.parse(localStorage.getItem('lunera-account-user')||'{}')}catch(e){accountUser={}}
+const money=n=>new Intl.NumberFormat('fa-IR').format(n)+' تومان';
+function renderProducts(){const grid=document.getElementById('productGrid');const list=products.filter(p=>activeFilter==='all'||p.cat===activeFilter);grid.innerHTML=list.map((p,i)=>`<article class="product-card"><div class="product-image"><button class="heart ${wishlist.includes(p.id)?'liked':''}" aria-label="افزودن به علاقه‌مندی‌ها" aria-pressed="${wishlist.includes(p.id)}" onclick="event.stopPropagation();toggleWishlist(${p.id})">${wishlist.includes(p.id)?'♥':'♡'}</button>${p.tag?`<span class="product-badge">${p.tag}</span>`:''}<img src="${p.img}" alt="${p.name}" loading="lazy" onclick="navigatePage('product',{id:${p.id}})" style="cursor:pointer"><button class="quick-view" onclick="navigatePage('product',{id:${p.id}})">مشاهده و انتخاب</button></div><div class="product-info"><div class="product-title" onclick="navigatePage('product',{id:${p.id}})" style="cursor:pointer">${p.name}</div><div class="product-rating"><span>★ ۴٫۸</span><small> | انتخاب محبوب</small></div><div class="product-price-row"><span class="price">${money(p.price)}</span></div><div class="product-delivery">ارسال از فروشگاه لونرا</div><button class="add-product" onclick="addToCart(${p.id})">افزودن به سبد</button></div></article>`).join('')}
+function filterProducts(cat){activeFilter=cat;document.querySelectorAll('.filter').forEach(b=>b.classList.toggle('active',b.dataset.filter===cat));renderProducts();document.querySelector('#new').scrollIntoView({behavior:'smooth'})}
+document.querySelectorAll('.filter').forEach(b=>b.addEventListener('click',()=>filterProducts(b.dataset.filter)));
+function addToCart(id){cart[id]=(cart[id]||0)+1;updateCart();toast('به سبد خرید اضافه شد ✧')}
+function updateCart(){let count=Object.values(cart).reduce((a,b)=>a+b,0);try{localStorage.setItem('lunera-cart',JSON.stringify(cart))}catch(e){}document.getElementById('cartCount').textContent=count;const mobileCount=document.getElementById('mobileCartCount');if(mobileCount)mobileCount.textContent=count?new Intl.NumberFormat('fa-IR').format(count):'۰';let entries=Object.entries(cart);let total=0;document.getElementById('cartItems').innerHTML=entries.length?entries.map(([id,qty])=>{let p=products.find(x=>x.id==id);total+=p.price*qty;return `<div class="cart-item"><img src="${p.img}" alt=""><div class="cart-item-info"><strong>${p.name}</strong><small>${money(p.price)}${selectedColors[id]?` · رنگ: ${selectedColors[id]}`:''}</small><div class="qty"><button onclick="changeQty(${id},-1)">−</button><span>${qty}</span><button onclick="changeQty(${id},1)">+</button><button class="remove" onclick="removeItem(${id})">حذف</button></div></div></div>`}).join(''):'<div class="empty">سبدت هنوز خالیه؛ یک جزئیات قشنگ انتخاب کن ✧</div>';document.getElementById('cartTotal').textContent=money(total)}
+function changeQty(id,d){cart[id]+=d;if(cart[id]<=0)delete cart[id];updateCart()}function removeItem(id){delete cart[id];updateCart()}
+function openCart(){updateCart();document.getElementById('cartDrawer').classList.add('open');document.getElementById('drawerBackdrop').classList.add('open')}function closeCart(){document.getElementById('cartDrawer').classList.remove('open');document.getElementById('drawerBackdrop').classList.remove('open')}
+function openProduct(id){let p=products.find(x=>x.id===id);document.getElementById('modalImg').src=p.img;document.getElementById('modalTitle').textContent=p.name;document.getElementById('modalPrice').textContent=money(p.price);document.getElementById('modalAdd').onclick=()=>{addToCart(id);closeModal()};document.getElementById('modalBackdrop').classList.add('open');document.getElementById('productModal').classList.add('open')}
+function closeModal(){document.getElementById('modalBackdrop').classList.remove('open');document.getElementById('productModal').classList.remove('open')}
+function openMenu(){document.getElementById('mobileNav').classList.add('open');document.getElementById('mobileBack').classList.add('open')}function closeMenu(){document.getElementById('mobileNav').classList.remove('open');document.getElementById('mobileBack').classList.remove('open')}
+let toastTimer;function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2400)}
+
+function toggleWishlist(id){wishlist=wishlist.includes(id)?wishlist.filter(x=>x!==id):[...wishlist,id];try{localStorage.setItem('lunera-wishlist',JSON.stringify(wishlist))}catch(e){}renderProducts();renderWishlist();toast(wishlist.includes(id)?'به لیست آرزوهات اضافه شد ♡':'از لیست آرزوهات برداشته شد')}
+function renderWishlist(){const el=document.getElementById('wishlistGrid');if(!el)return;const items=wishlist.map(id=>products.find(p=>p.id===id)).filter(Boolean);el.innerHTML=items.length?items.map(p=>`<article class="wish-card"><button class="wish-remove" aria-label="حذف از آرزوها" onclick="toggleWishlist(${p.id})">×</button><img src="${p.img}" alt="${p.name}" loading="lazy" onclick="navigatePage('product',{id:${p.id}})"><strong onclick="navigatePage('product',{id:${p.id}})" style="cursor:pointer">${p.name}</strong><small>${money(p.price)}</small><button class="filter" style="width:100%;margin-top:9px" onclick="addToCart(${p.id})">افزودن به سبد</button></article>`).join(''):'<div class="wishlist-empty">هنوز چیزی به آرزوهات اضافه نکردی. روی قلب محصولات بزن تا اینجا ذخیره شوند. ♡</div>'}
+function shareWishlist(){const items=wishlist.map(id=>products.find(p=>p.id===id)).filter(Boolean);if(!items.length){toast('لیست آرزوهات هنوز خالیه');return}const text='آرزوهای من از LUNÉRA:\n'+items.map(p=>p.name+' | '+money(p.price)).join('\n');if(navigator.clipboard?.writeText)navigator.clipboard.writeText(text).then(()=>toast('فهرست آرزوهات کپی شد')).catch(()=>toast(text));else toast(text)}
+function clearWishlist(){wishlist=[];try{localStorage.removeItem('lunera-wishlist')}catch(e){}renderProducts();renderWishlist();toast('فهرست آرزوها پاک شد')}
+document.querySelectorAll('#giftStyle .gift-option').forEach(b=>b.addEventListener('click',()=>{giftStyle=b.dataset.style;document.querySelectorAll('#giftStyle .gift-option').forEach(x=>x.classList.toggle('active',x===b))}));
+document.querySelectorAll('#giftBudget .gift-option').forEach(b=>b.addEventListener('click',()=>{giftBudget=+b.dataset.budget;document.querySelectorAll('#giftBudget .gift-option').forEach(x=>x.classList.toggle('active',x===b))}));
+function buildGiftSet(){const groups={soft:['necklace','earring','hair'],glam:['earring','bracelet','necklace'],daily:['hair','bracelet','earring']};const ranked=products.filter(p=>groups[giftStyle].includes(p.cat)).sort((a,b)=>a.price-b.price);let chosen=[],sum=0;for(const p of ranked){if(sum+p.price<=giftBudget&&chosen.length<3){chosen.push(p);sum+=p.price}}const result=document.getElementById('giftResult');result.classList.add('show');if(!chosen.length){result.innerHTML='<p>با این بودجه فعلاً ترکیب مناسبی پیدا نشد.</p>';return}result.innerHTML=`<div class="gift-result-head"><strong>ترکیب پیشنهادی لونرا</strong><span>${chosen.length} انتخاب</span></div><div class="gift-result-items">${chosen.map(p=>`<div class="gift-mini"><img src="${p.img}" alt=""><span>${p.name}<br><small>${money(p.price)}</small></span></div>`).join('')}</div><div class="gift-total"><span>جمع ست پیشنهادی</span><strong>${money(sum)}</strong></div><div class="gift-actions"><button class="primary" onclick="addGiftSet(${JSON.stringify(chosen.map(p=>p.id))})">افزودن ست به سبد</button><button class="filter" onclick="${'document.getElementById(\'new\').scrollIntoView({behavior:\'smooth\'})'}">دیدن همه محصولات</button></div>`}
+function addGiftSet(ids){ids.forEach(id=>{cart[id]=(cart[id]||0)+1});updateCart();toast('ست هدیه به سبد خرید اضافه شد ✧');openCart()}
+
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');observer.unobserve(e.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+renderProducts();renderWishlist();updateCart();
+
+// Multi-page layer built on the approved LUNÉRA design. The original home markup and images remain intact.
+function routeCard(p){return `<article class="product-card"><div class="product-image"><button class="heart ${wishlist.includes(p.id)?'liked':''}" aria-label="افزودن به علاقه‌مندی‌ها" onclick="event.stopPropagation();toggleWishlist(${p.id})">${wishlist.includes(p.id)?'♥':'♡'}</button>${p.tag?`<span class="product-badge">${p.tag}</span>`:''}<a href="lunera-pink-atelier.html?page=product&id=${p.id}"><img src="${p.img}" alt="${p.name}" loading="lazy"></a><a class="quick-view" href="lunera-pink-atelier.html?page=product&id=${p.id}">مشاهده جزئیات محصول</a></div><div class="product-info"><a class="product-title" href="lunera-pink-atelier.html?page=product&id=${p.id}">${p.name}</a><div class="product-rating"><span>★ ۴٫۸</span><small> | انتخاب محبوب</small></div><div class="product-price-row"><span class="price">${money(p.price)}</span></div><div class="product-delivery">ارسال از فروشگاه لونرا</div><button class="add-product" onclick="addToCart(${p.id})">افزودن به سبد</button></div></article>`}
+function routeHead(t,d){return `<div class="route-head"><div><h1>${t}</h1><p>${d||''}</p></div></div>`}
+function routeRender(){
+ const routeQuery=location.hash.startsWith('#page=')?location.hash.slice(1):location.search.replace(/^\?/,'');
+ const q=new URLSearchParams(routeQuery),page=q.get('page'),home=document.getElementById('home'),v=document.getElementById('routeView');
+ document.body.classList.toggle('product-route-active',page==='product');
+ if(!page){home.style.display='';v.classList.remove('active');return}
+ home.style.display='none';v.classList.add('active');
+ if(page==='shop'){
+  const cat=q.get('cat')||'all', term=q.get('q')||'', sort=q.get('sort')||'popular';
+  v.innerHTML=`<div class="shop-breadcrumb"><a href="lunera-pink-atelier.html">خانه</a> / فروشگاه</div>`+routeHead('فروشگاه لونرا','جزئیات کوچک، انتخاب‌های دوست‌داشتنی؛ مجموعه را با سلیقه خودت کشف کن.')+`<div class="shop-layout"><aside class="shop-sidebar"><h3>فیلتر محصولات</h3><div class="shop-filter-group"><strong>دسته‌بندی</strong><label class="shop-check"><input type="radio" name="shopCat" value="all" ${cat==='all'?'checked':''} onchange="applyShopFilters()"> همه محصولات</label><label class="shop-check"><input type="radio" name="shopCat" value="necklace" ${cat==='necklace'?'checked':''} onchange="applyShopFilters()"> گردنبند</label><label class="shop-check"><input type="radio" name="shopCat" value="earring" ${cat==='earring'?'checked':''} onchange="applyShopFilters()"> گوشواره</label><label class="shop-check"><input type="radio" name="shopCat" value="bracelet" ${cat==='bracelet'?'checked':''} onchange="applyShopFilters()"> دستبند</label><label class="shop-check"><input type="radio" name="shopCat" value="hair" ${cat==='hair'?'checked':''} onchange="applyShopFilters()"> اکسسوری مو</label></div><div class="shop-filter-group"><strong>محدوده قیمت (تومان)</strong><div class="shop-price-inputs"><label>از<input id="shopMin" type="number" min="0" placeholder="۰" oninput="applyShopFilters()"></label><label>تا<input id="shopMax" type="number" min="0" placeholder="بدون سقف" oninput="applyShopFilters()"></label></div></div><div class="shop-filter-group"><strong>جستجو در محصولات</strong><input class="shop-search-input" id="shopQuery" type="search" value="${term.replace(/"/g,'&quot;')}" placeholder="نام محصول..." oninput="applyShopFilters()"></div><button class="shop-clear" onclick="clearShopFilters()">پاک‌کردن فیلترها</button></aside><div class="shop-results"><div class="shop-toolbar"><small id="shopCount"></small><select id="shopSort" onchange="applyShopFilters()"><option value="popular" ${sort==='popular'?'selected':''}>پیشنهاد لونرا</option><option value="new" ${sort==='new'?'selected':''}>جدیدترین</option><option value="cheap" ${sort==='cheap'?'selected':''}>ارزان‌ترین</option><option value="expensive" ${sort==='expensive'?'selected':''}>گران‌ترین</option></select></div><div class="shop-products" id="routeProducts"></div></div></div>`;
+  applyShopFilters();
+ }else if(page==='product'){
+  const p=products.find(x=>x.id===Number(q.get('id')));
+  v.innerHTML=p?renderProductDetail(p):routeHead('محصول پیدا نشد','این محصول در مجموعه فعلی موجود نیست.');
+ }else if(page==='categories'){
+  let c=[['گردنبند','necklace','https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?auto=format&fit=crop&w=650&q=75'],['گوشواره','earring','https://images.unsplash.com/photo-1535632066927-ab7c9ab60908?auto=format&fit=crop&w=650&q=75'],['دستبند','bracelet','https://images.unsplash.com/photo-1611591437281-460bfbe1220a?auto=format&fit=crop&w=650&q=75'],['اکسسوری مو','hair','https://images.unsplash.com/photo-1590548784585-643d2b9f2925?auto=format&fit=crop&w=650&q=75']];
+  v.innerHTML=routeHead('دسته‌بندی کالاها','دسته مورد علاقه‌ات را انتخاب کن')+`<div class="route-category-grid">${c.map(x=>`<a class="route-category" href="lunera-pink-atelier.html?page=shop&cat=${x[1]}"><img src="${x[2]}" alt="${x[0]}"><strong>${x[0]}</strong></a>`).join('')}</div>`;
+ }else if(page==='wishlist'){
+  let list=wishlist.map(id=>products.find(p=>p.id===id)).filter(Boolean);
+  v.innerHTML=routeHead('لیست علاقه‌مندی‌ها','چیزهایی که دوست داری، یک‌جا نگه دار.')+(list.length?`<div class="route-products">${list.map(routeCard).join('')}</div>`:`<div class="route-empty"><div style="font-size:40px">♡</div><h3>هنوز چیزی به آرزوهات اضافه نکردی.</h3><p>روی قلب محصولات بزن تا اینجا ذخیره شوند.</p><a class="primary" href="lunera-pink-atelier.html?page=shop">دیدن محصولات</a></div>`);
+ }else if(page==='gift'){
+  v.innerHTML=routeHead('THE LUNÉRA GIFT STUDIO','یک هدیه، با سلیقه‌ی تو چیده می‌شود')+`<div class="route-panel"><h2>Make it meaningful.</h2><p>برای کسی که دوستش داری، یک ترکیب کوچک و خاص بساز.</p><p><b>حال‌وهوای هدیه</b></p><div class="gift-options" id="rgs"><button class="gift-option active" onclick="routeStyle='soft';routeToggle(this,'rgs')">ظریف و مینیمال</button><button class="gift-option" onclick="routeStyle='glam';routeToggle(this,'rgs')">درخشان و چشمگیر</button><button class="gift-option" onclick="routeStyle='daily';routeToggle(this,'rgs')">روزمره و کاربردی</button></div><p><b>بودجه‌ی موردنظرت</b></p><div class="gift-options" id="rgb"><button class="gift-option active" onclick="routeBudget=500000;routeToggle(this,'rgb')">تا ۵۰۰ هزار</button><button class="gift-option" onclick="routeBudget=1000000;routeToggle(this,'rgb')">تا ۱ میلیون</button><button class="gift-option" onclick="routeBudget=1500000;routeToggle(this,'rgb')">تا ۱.۵ میلیون</button></div><button class="route-primary" onclick="routeBuildGift()">چیدن ست پیشنهادی ✧</button><div id="routeGiftResult"></div></div>`;
+ }else if(page==='about'){
+  v.innerHTML=routeHead('A NOTE FROM LUNÉRA','Made to feel like you.')+`<div class="route-panel"><p>لونرا از یک فکر ساده شروع شد: زیبایی همیشه در چیزهای بزرگ نیست. گاهی در برق آرام یک گوشواره، در زنجیری ظریف یا در انتخاب کوچکی است که فقط خودت دلیل دوست‌داشتنش را می‌دانی.</p><p>اینجا قرار است جزئیات، قصه‌ی استایل تو را کامل کنند.</p><p style="font:22px Georgia">“Elegance is in the details.”</p></div>`;
+ }else if(page==='account'){
+  v.innerHTML=renderAccountPage(q.get('section')||'home');
+ }else if(page==='contact'){
+  v.innerHTML=routeHead('ارتباط با ما','ما برای پاسخ‌گویی کنار تو هستیم')+`<div class="route-panel route-form"><label>نام</label><input placeholder="نام شما"><label>راه ارتباطی</label><input placeholder="ایمیل یا شماره تماس"><label>پیام</label><textarea rows="4" placeholder="پیامت را بنویس..."></textarea><button class="route-primary" onclick="toast('فرم تماس در نسخه نهایی متصل می‌شود.')">ارسال پیام</button></div>`;
+ }else if(page==='cart'){
+  let entries=Object.entries(cart).filter(([id,n])=>n>0),total=0;
+  v.innerHTML=routeHead('سبد خرید','انتخاب‌هایت را مرور کن')+(entries.length?`<div class="route-panel">${entries.map(([id,n])=>{let p=products.find(x=>x.id==id);if(!p)return '';total+=p.price*n;return `<div class="checkout-line"><img src="${p.img}" alt="${p.name}"><div class="checkout-line-copy"><b>${p.name}</b><p>${money(p.price)} · تعداد ${n}</p><div><button class="filter" onclick="changeQty(${id},-1);routeRender()">−</button> <button class="filter" onclick="changeQty(${id},1);routeRender()">+</button> <button class="filter" onclick="removeItem(${id});routeRender()">حذف</button></div></div></div>`}).join('')}<div class="checkout-total"><span>جمع سفارش</span><strong>${money(total)}</strong></div><button class="route-primary" onclick="navigatePage('checkout')">ادامه و ثبت سفارش</button></div>`:`<div class="route-empty"><h3>سبد خریدت خالیه.</h3><a class="primary" href="lunera-pink-atelier.html?page=shop">مشاهده محصولات</a></div>`);
+ }else if(page==='new-arrivals'){
+  let fresh=[...products].reverse();v.innerHTML=routeHead('تازه‌رسیده‌های لونرا','جدیدترین انتخاب‌ها از دنیای جزئیات کوچک')+`<div class="route-products">${fresh.map(routeCard).join('')}</div>`;
+ }else if(page==='checkout'){
+  let entries=Object.entries(cart).filter(([id,n])=>n>0),total=0;
+  let summary=entries.map(([id,n])=>{let p=products.find(x=>x.id==id);if(!p)return '';total+=p.price*n;return '<div class=\"summary-line\"><span>'+p.name+' × '+n+'</span><b>'+money(p.price*n)+'</b></div>'}).join('');
+  v.innerHTML=routeHead('تکمیل سفارش','اطلاعات ارسال را وارد کن و سفارش را مرور کن')+(entries.length?'<div class=\"checkout-layout\"><form class=\"route-panel route-form\" onsubmit=\"event.preventDefault();toast(\\\'این پیش‌نمایش است؛ ثبت سفارش پس از اتصال بک‌اند فعال می‌شود.\\\')\"><h3>اطلاعات گیرنده</h3><label>نام و نام خانوادگی</label><input required placeholder=\"نام گیرنده\"><label>شماره موبایل</label><input required inputmode=\"tel\" placeholder=\"09xxxxxxxxx\"><label>استان و شهر</label><input required placeholder=\"استان، شهر\"><label>نشانی کامل</label><textarea required rows=\"3\" placeholder=\"خیابان، کوچه، پلاک و واحد\"></textarea><label>کد پستی</label><input inputmode=\"numeric\" placeholder=\"کد پستی\"><label>توضیحات سفارش (اختیاری)</label><textarea rows=\"2\" placeholder=\"توضیحات\"></textarea><button class=\"route-primary\" type=\"submit\">ادامه به پرداخت</button><small class=\"muted-note\">درگاه پرداخت تا اتصال بک‌اند فعال نیست؛ هیچ پرداخت واقعی انجام نمی‌شود.</small></form><aside class=\"route-panel checkout-summary\"><h3>خلاصه سفارش</h3>'+summary+'<div class=\"checkout-total\"><span>جمع کل</span><strong>'+money(total)+'</strong></div><a href=\"lunera-pink-atelier.html?page=cart\">ویرایش سبد خرید</a></aside></div>':'<div class=\"route-empty\"><h3>برای ثبت سفارش، ابتدا محصولی به سبد اضافه کن.</h3><a class=\"primary\" href=\"lunera-pink-atelier.html?page=shop\">رفتن به فروشگاه</a></div>');
+ }else if(page==='guide'||page==='shipping'||page==='returns'||page==='faq'||page==='terms'||page==='privacy'){
+  const content={
+   guide:['راهنمای خرید','خرید از لونرا ساده است.',`۱. محصول موردنظرت را از فروشگاه یا دسته‌بندی‌ها انتخاب کن.\n۲. جزئیات محصول را بررسی و به سبد خرید اضافه کن.\n۳. در سبد خرید تعداد و انتخاب‌هایت را مرور کن.\n۴. اطلاعات گیرنده و نشانی را در مرحله تکمیل سفارش وارد کن.\n۵. پس از فعال‌شدن درگاه، پرداخت و پیگیری سفارش از حساب کاربری امکان‌پذیر خواهد بود.`],
+   shipping:['ارسال سفارش','اطلاعات ارسال و تحویل سفارش‌ها.','هزینه و زمان ارسال باید هنگام نهایی‌سازی سفارش و بر اساس شهر مقصد نمایش داده شود. آستانه ارسال رایگان در تنظیمات فروشگاه قابل تغییر خواهد بود. تا زمان اتصال سرویس ارسال، زمان تحویل قطعی اعلام نمی‌شود.'],
+   returns:['رویه مرجوعی','شرایط بررسی درخواست بازگشت کالا.','برای درخواست مرجوعی، شماره سفارش و توضیح مشکل را از طریق صفحه تماس با ما ارسال کن. شرایط نهایی مرجوعی، مهلت درخواست و هزینه‌های احتمالی باید پیش از شروع فروش توسط مدیر فروشگاه تکمیل و منتشر شوند.'],
+   faq:['پرسش‌های متداول','پاسخ به پرسش‌های رایج خرید از لونرا.',`چطور سفارش ثبت کنم؟ محصول را به سبد اضافه کن و وارد مرحله تکمیل سفارش شو.\nچطور سفارشم را پیگیری کنم؟ پس از فعال‌شدن حساب و سیستم سفارش‌ها، پیگیری از حساب کاربری انجام می‌شود.\nچطور با پشتیبانی تماس بگیرم؟ از فرم تماس با ما استفاده کن.\nآیا پرداخت آنلاین فعال است؟ در این نسخه نمایشی هنوز درگاه پرداخت متصل نیست.`],
+   terms:['قوانین و مقررات','شرایط استفاده از فروشگاه لونرا.','این صفحه پیش‌نویس اطلاعات حقوقی فروشگاه است. پیش از راه‌اندازی عمومی، اطلاعات مالک فروشگاه، قوانین سفارش، پرداخت، ارسال، مرجوعی و حل اختلاف باید توسط مدیر فروشگاه تکمیل و تأیید شوند.'],
+   privacy:['حریم خصوصی','نحوه استفاده از اطلاعات کاربران.','اطلاعاتی که در فرم‌ها وارد می‌کنی در این نسخه نمایشی به سرور ارسال نمی‌شود. در نسخه عملیاتی، نوع اطلاعات دریافتی، هدف استفاده، مدت نگهداری و روش درخواست حذف یا اصلاح اطلاعات باید شفاف اعلام شود.']
+  }[page];
+  v.innerHTML=routeHead(content[0],content[1])+`<article class="route-panel info-copy">${content[2].split('\n').map(x=>`<p>${x}</p>`).join('')}<a class="route-primary inline-primary" href="lunera-pink-atelier.html?page=contact">ارتباط با لونرا</a></article>`;
+ }else if(page==='payment'){
+  v.innerHTML=routeHead('وضعیت پرداخت','نتیجه تراکنش سفارش')+`<div class="route-empty"><h3>درگاه پرداخت هنوز متصل نشده است.</h3><p>پس از راه‌اندازی پرداخت آنلاین، نتیجه تراکنش در این صفحه نمایش داده می‌شود.</p><a class="primary" href="lunera-pink-atelier.html?page=shop">بازگشت به فروشگاه</a></div>`;
+ }else{v.innerHTML=routeHead('صفحه پیدا نشد','صفحه‌ای که دنبالش هستی در لونرا وجود ندارد.')+`<div class="route-empty"><a class="primary" href="lunera-pink-atelier.html">بازگشت به خانه</a></div>`}
+}
+function productSpecs(p){
+ const catNames={necklace:'گردنبند',earring:'گوشواره',bracelet:'دستبند',hair:'اکسسوری مو'};
+ const base=[['دسته‌بندی',catNames[p.cat]||'اکسسوری'],['شناسه محصول',`LN-${String(p.id).padStart(3,'0')}`],['سبک','ظریف و روزمره'],['وضعیت موجودی','آماده سفارش'],['بسته‌بندی','جعبه محافظ لونرا']];
+ if(p.cat==='necklace')base.push(['نوع زنجیر','ظریف و سبک'],['قابل استفاده','روزمره و مهمانی']);
+ else if(p.cat==='earring')base.push(['نوع اتصال','قفل گوشواره'],['مناسب استفاده','روزمره و مهمانی']);
+ else if(p.cat==='bracelet')base.push(['نوع طراحی','زنجیری / تزئینی'],['استایل','تک یا همراه ساعت']);
+ else base.push(['کاربرد','استایل روزمره'],['نحوه استفاده','استفاده آسان']);
+ return base;
+}
+
+function luneraAvatarSvg(index){
+ const skins=['#f2c6aa','#d99c78','#f0c2a4','#b9785d','#e8b99a','#d69b80','#e8b99a','#c98e70','#f0c6a8','#a96f56','#e2ad8b','#d49a7d'];
+ const hairs=['#493039','#2c2528','#754b3c','#35252c','#9a6847','#26232a','#30272a','#493126','#201d20','#754b3c','#30252a','#9a765c'];
+ const clothes=['#bd7b91','#8b718f','#c58b72','#6e8292','#a66c80','#8a7965','#61788b','#7b657d','#8a6c59','#526d70','#9a6574','#71809a'];
+ const i=((Number(index)||0)%12+12)%12, skin=skins[i],hair=hairs[i],cloth=clothes[i],male=i>=6;
+ const bg=['#fff0f4','#f0eafa','#fff0e5','#eaf2fa','#f7eee4','#f0e9e5','#e8f1f5','#f3eaf4','#f1eee9','#e9f2ee','#f8e9ed','#e9edf7'][i];
+ const faces=`<ellipse cx="50" cy="47" rx="20.5" ry="25" fill="${skin}"/><path d="M39 48h4 M57 48h4" stroke="#49343a" stroke-width="2.3" stroke-linecap="round"/><path d="M45 59 Q50 62 55 59" fill="none" stroke="${male?'#875e55':'#a65f78'}" stroke-width="2" stroke-linecap="round"/>`;
+ const hairStyles=[
+  `<path d="M27 48Q20 10 50 12Q82 12 74 53L70 78Q62 65 64 43Q48 30 31 43L30 76Z" fill="${hair}"/>`,
+  `<path d="M27 44Q25 13 51 14Q77 14 74 45L70 69Q60 76 30 69Z" fill="${hair}"/><path d="M30 43Q50 29 71 43" fill="none" stroke="${hair}" stroke-width="8"/>`,
+  `<path d="M27 46Q21 12 50 13Q80 12 74 48L69 69Q63 61 65 43Q50 31 34 43L31 70Z" fill="${hair}"/>${Array.from({length:9},(_,k)=>`<circle cx="${29+k*5.2}" cy="${18+(k%2)*3}" r="6" fill="${hair}"/>`).join('')}`,
+  `<path d="M29 43Q27 14 51 14Q75 14 72 43L69 66Q62 60 63 42Q49 30 35 42L31 66Z" fill="${hair}"/><path d="M68 35Q88 41 78 70Q73 80 67 68" fill="${hair}"/>`,
+  `<path d="M29 43Q25 16 51 15Q75 15 72 43L67 58Q60 48 61 38Q48 30 35 40L32 57Z" fill="${hair}"/>`,
+  `<path d="M27 47Q19 17 49 13Q79 12 74 47Q70 58 67 67Q63 52 67 41Q49 26 32 43L31 67Z" fill="${hair}"/><path d="M30 28Q50 4 72 29" fill="none" stroke="${hair}" stroke-width="7" stroke-linecap="round"/>`,
+  `<path d="M28 43Q28 17 51 16Q73 16 73 42L68 49Q65 34 51 34Q37 34 32 49Z" fill="${hair}"/><path d="M30 31Q43 8 68 24L72 34Q52 25 31 39Z" fill="${hair}"/>`,
+  `<path d="M28 43Q24 15 50 14Q77 14 73 44L69 52Q64 36 51 35Q37 35 31 51Z" fill="${hair}"/>${Array.from({length:8},(_,k)=>`<circle cx="${30+k*5.7}" cy="${19+(k%2)*2}" r="5.5" fill="${hair}"/>`).join('')}`,
+  `<path d="M27 45Q27 15 51 15Q75 15 74 44L69 53Q64 38 51 36Q37 37 31 53Z" fill="${hair}"/><path d="M28 30Q44 5 72 25L67 34Q48 25 30 42Z" fill="${hair}"/>`,
+  `<path d="M27 45Q23 15 51 14Q78 14 73 46L68 55Q64 38 51 36Q36 36 31 54Z" fill="${hair}"/><path d="M31 30Q51 2 72 27" fill="none" stroke="${hair}" stroke-width="8"/>`,
+  `<path d="M28 45Q27 15 51 14Q76 14 73 45L69 55Q63 38 51 36Q37 36 31 54Z" fill="${hair}"/><path d="M31 29Q54 5 72 29L67 39Q50 25 30 42Z" fill="${hair}"/>`,
+  `<path d="M27 45Q23 14 51 14Q78 14 74 47L70 69Q62 57 64 42Q49 30 33 43L30 68Z" fill="${hair}"/>`
+ ];
+ const hairShape=hairStyles[i];
+ const extras=male?'':`<circle cx="27" cy="56" r="2.8" fill="#d68b9e"/><circle cx="73" cy="56" r="2.8" fill="#d68b9e"/>`;
+ return `<svg viewBox="0 0 100 100" role="img" aria-label="آواتار ${male?'مردانه':'زنانه'} لونرا"><defs><linearGradient id="avatarbg${i}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="${bg}"/></linearGradient></defs><circle cx="50" cy="50" r="50" fill="url(#avatarbg${i})"/><path d="M14 100Q18 70 50 69Q82 70 86 100Z" fill="${cloth}"/><path d="M39 69L50 82L61 69" fill="none" stroke="#fff" stroke-opacity=".65" stroke-width="3"/>${hairShape}${faces}${extras}</svg>`;
+}
+function chooseAccountAvatar(index){accountUser={...accountUser,avatar:Number(index)};try{localStorage.setItem('lunera-account-user',JSON.stringify(accountUser))}catch(e){}document.querySelectorAll('.avatar-choice').forEach((el,i)=>el.classList.toggle('selected',i===Number(index)));const current=document.getElementById('accountCurrentAvatar');if(current)current.innerHTML=luneraAvatarSvg(index);toast('تصویر پروفایل انتخاب شد');}
+function saveAccountProfile(){
+ const first=document.getElementById('accFirst')?.value.trim()||'',last=document.getElementById('accLast')?.value.trim()||'',phone=document.getElementById('accPhone')?.value.trim()||accountUser.phone||'',email=document.getElementById('accEmail')?.value.trim()||'';
+ accountUser={...accountUser,first,last,phone,email,loggedIn:true};try{localStorage.setItem('lunera-account-user',JSON.stringify(accountUser))}catch(e){}toast('اطلاعات پروفایل ذخیره شد');navigatePage('account',{section:'profile'});
+}
+function accountLogin(){const phone=document.getElementById('accLoginPhone')?.value.trim()||'';if(!/^09\d{9}$/.test(phone)){toast('شماره موبایل را با فرمت ۰۹xxxxxxxxx وارد کن');return}accountUser={...accountUser,phone,loggedIn:true};try{localStorage.setItem('lunera-account-user',JSON.stringify(accountUser))}catch(e){}navigatePage('account',{section:'home'});}
+function accountLogout(){accountUser={};try{localStorage.removeItem('lunera-account-user')}catch(e){}navigatePage('account');}
+function renderAccountPage(section){
+ if(!accountUser.loggedIn){return routeHead('حساب کاربری من','برای ورود یا ساخت حساب، شماره موبایلت را وارد کن.')+`<div class="account-login"><h2>ورود به لونرا</h2><p>با شماره موبایل وارد شو تا سفارش‌ها، نشانی‌ها و علاقه‌مندی‌هایت را یک‌جا ببینی.</p><div class="account-field"><label>شماره موبایل</label><input id="accLoginPhone" inputmode="tel" autocomplete="tel" placeholder="09xxxxxxxxx" value="${accountUser.phone||''}"></div><button class="account-primary" onclick="accountLogin()">ادامه</button><small class="muted-note">در این پیش‌نمایش، ورود با شماره موبایل شبیه‌سازی می‌شود؛ تأیید پیامکی پس از اتصال بک‌اند فعال خواهد شد.</small></div>`}
+ const full=[accountUser.first,accountUser.last].filter(Boolean).join(' ')||'کاربر لونرا';
+ const top=`<div class="account-top"><div class="account-profile-select"><div class="account-avatar" id="accountCurrentAvatar">${luneraAvatarSvg(accountUser.avatar||0)}</div><div><strong>${full}</strong><small>${accountUser.phone||''}</small></div><select aria-label="انتخاب پروفایل" onchange="if(this.value==='edit')navigatePage('account',{section:'profile'});else if(this.value==='logout')accountLogout()"><option value="current">پروفایل من</option><option value="edit">ویرایش پروفایل</option><option value="logout">خروج از حساب</option></select></div></div>`;
+ if(section==='profile')return routeHead('اطلاعات حساب کاربری','مشخصات شخصی و راه‌های ارتباطی')+`<div class="account-wrap">${top}<div class="account-panel"><h2>تصویر پروفایل</h2><p class="avatar-help">یکی از آواتارهای اختصاصی لونرا را برای حساب خودت انتخاب کن.</p><div class="avatar-picker">${['موی بلند','باب کوتاه','فرفری','دم‌اسبی','پیکسی','موج‌دار','مردانه کوتاه','فرفری مردانه','مدل فید','فرق کج','موی حالت‌دار','موی بلند مردانه'].map((name,i)=>`<button type="button" class="avatar-choice ${Number(accountUser.avatar||0)===i?'selected':''}" onclick="chooseAccountAvatar(${i})">${luneraAvatarSvg(i)}<span>${name}</span></button>`).join('')}</div></div><div class="account-panel"><h2>اطلاعات شخصی</h2><div class="account-form-grid"><div class="account-field"><label>نام</label><input id="accFirst" value="${accountUser.first||''}" placeholder="نام"></div><div class="account-field"><label>نام خانوادگی</label><input id="accLast" value="${accountUser.last||''}" placeholder="نام خانوادگی"></div><div class="account-field"><label>شماره موبایل</label><input id="accPhone" inputmode="tel" value="${accountUser.phone||''}" placeholder="09xxxxxxxxx"></div><div class="account-field"><label>ایمیل</label><input id="accEmail" type="email" value="${accountUser.email||''}" placeholder="name@example.com"></div></div><button class="account-primary" onclick="saveAccountProfile()">ذخیره اطلاعات</button></div></div>`;
+ if(section==='orders')return routeHead('سفارش‌های من','وضعیت سفارش‌هایت را اینجا دنبال کن.')+`<div class="account-wrap">${top}<div class="account-status-grid"><div class="account-status"><b>۰</b><span>در حال بررسی</span></div><div class="account-status"><b>۰</b><span>در حال ارسال</span></div><div class="account-status"><b>۰</b><span>تحویل‌شده</span></div><div class="account-status"><b>۰</b><span>لغو / مرجوعی</span></div></div><div class="account-panel account-order-empty">هنوز سفارشی ثبت نکرده‌ای.<br><a class="inline-primary" href="lunera-pink-atelier.html?page=shop">مشاهده محصولات</a></div></div>`;
+ if(section==='addresses')return routeHead('آدرس‌های من','نشانی‌های ارسال سفارش‌ها')+`<div class="account-wrap">${top}<div class="account-panel"><h2>نشانی‌های ذخیره‌شده</h2><div class="account-order-empty">هنوز نشانی‌ای ثبت نکرده‌ای.</div><button class="account-primary" onclick="toast('فرم افزودن نشانی در مرحله بعد تکمیل می‌شود.')">افزودن نشانی جدید</button></div></div>`;
+ if(section==='lists')return routeHead('لیست‌های من','محصولات ذخیره‌شده و علاقه‌مندی‌ها')+`<div class="account-wrap">${top}<div class="account-panel"><h2>علاقه‌مندی‌ها</h2><a class="inline-primary" href="lunera-pink-atelier.html?page=wishlist">مشاهده لیست علاقه‌مندی‌ها</a></div></div>`;
+ return routeHead('حساب کاربری من','مدیریت پروفایل و سفارش‌های لونرا')+`<div class="account-wrap">${top}<div class="account-status-grid"><a class="account-status" href="lunera-pink-atelier.html?page=account&section=orders"><b>۰</b><span>سفارش‌های در حال بررسی</span></a><a class="account-status" href="lunera-pink-atelier.html?page=account&section=orders"><b>۰</b><span>تحویل‌شده</span></a><a class="account-status" href="lunera-pink-atelier.html?page=account&section=orders"><b>۰</b><span>لغو‌شده</span></a><a class="account-status" href="lunera-pink-atelier.html?page=account&section=orders"><b>۰</b><span>مرجوع‌شده</span></a></div><div class="account-menu"><a href="lunera-pink-atelier.html?page=account&section=profile"><span class="acc-ico">♙</span>اطلاعات حساب کاربری<span class="acc-arrow">‹</span></a><a href="lunera-pink-atelier.html?page=account&section=orders"><span class="acc-ico">▤</span>سفارش‌های من<span class="acc-arrow">‹</span></a><a href="lunera-pink-atelier.html?page=account&section=lists"><span class="acc-ico">♡</span>لیست‌های من<span class="acc-arrow">‹</span></a><a href="lunera-pink-atelier.html?page=account&section=addresses"><span class="acc-ico">⌖</span>آدرس‌ها<span class="acc-arrow">‹</span></a></div></div>`;
+}
+
+function renderProductDetail(p){
+ detailQty=1;
+ const colors=p.colors||[{name:'طلایی',hex:'#c99a45'},{name:'نقره‌ای',hex:'#c8c9cc'},{name:'رزگلد',hex:'#c88779'}];
+ if(!selectedColors[p.id])selectedColors[p.id]=colors[0].name;
+ const chosen=selectedColors[p.id];
+ return `<div class="shop-breadcrumb"><a href="lunera-pink-atelier.html">خانه</a> / <a href="lunera-pink-atelier.html?page=shop">فروشگاه</a> / ${p.name}</div>
+ <div class="product-detail-shell">
+  <div class="product-detail-page">
+   <div class="detail-gallery"><div class="detail-main-image"><img id="detailMainImage" src="${p.img}" alt="${p.name}"><span class="detail-image-tag">LUNÉRA SELECTED</span></div><div class="detail-thumbs"><button class="detail-thumb active" onclick="setDetailImage('${p.img}',this)"><img src="${p.img}" alt="نمای اصلی ${p.name}"></button></div></div>
+   <div class="product-detail-copy"><div class="section-kicker">THE ART OF LITTLE DETAILS</div><h1>${p.name}</h1><div class="detail-rating"><span>★★★★★</span><small>۴٫۸ از ۵ · انتخاب محبوب لونرا</small></div><div class="detail-stock"><i></i> موجود و آماده سفارش</div>
+    <p class="detail-description">${p.description||'جزئیاتی ظریف برای کامل‌کردن استایل تو؛ انتخابی دوست‌داشتنی برای استفاده روزمره یا هدیه دادن به کسی که برایت خاص است.'}</p>
+    <div class="detail-option-block"><strong>انتخاب رنگ</strong><div class="detail-color-options" id="detailColorOptions">${colors.map(c=>`<button class="detail-color ${chosen===c.name?'selected':''}" style="--swatch:${c.hex}" aria-label="${c.name}" aria-pressed="${chosen===c.name}" onclick="chooseProductColor(${p.id},'${c.name}')"><span></span><small>${c.name}</small></button>`).join('')}</div><div class="selected-color-note">رنگ انتخاب‌شده: <b id="selectedColorName">${chosen}</b></div></div>
+    <div class="detail-option-block"><strong>تعداد</strong><div class="detail-quantity"><button onclick="changeDetailQty(-1)" aria-label="کاهش تعداد">−</button><output id="detailQty">۱</output><button onclick="changeDetailQty(1)" aria-label="افزایش تعداد">+</button></div></div>
+    <div class="detail-actions"><button class="primary detail-add-btn" onclick="addSelectedProductToCart(${p.id})">افزودن به سبد خرید · ${money(p.price)}</button><button class="detail-wish-btn" onclick="toggleWishlist(${p.id})">♡ علاقه‌مندی‌ها</button></div>
+    <div class="detail-delivery-note">✧ بسته‌بندی ایمن لونرا <span>·</span> آماده‌سازی سفارش با دقت</div>
+   </div>
+  </div>
+  <section class="detail-information"><div class="detail-info-heading"><span>PRODUCT DETAILS</span><h2>جزئیات محصول</h2><p>اطلاعاتی برای انتخاب مطمئن‌تر</p></div><div class="detail-spec-grid">${productSpecs(p).map(([k,val])=>`<div class="detail-spec"><small>${k}</small><b>${val}</b></div>`).join('')}</div><div class="detail-care"><h3>راهنمای نگهداری</h3><p>برای ماندگاری زیبایی محصول، از تماس مستقیم با عطر، اسپری و مواد شوینده خودداری کن. پس از استفاده، آن را با دستمال نرم تمیز کرده و در جعبه یا کیسه جداگانه نگهداری کن.</p></div></section>
+  <div class="mobile-product-dock"><div class="dock-price"><small>قیمت محصول</small>${money(p.price)}</div><button onclick="addSelectedProductToCart(${p.id})">افزودن به سبد خرید</button></div><div class="detail-related-head"><h2>انتخاب‌های مکمل</h2><a href="lunera-pink-atelier.html?page=shop">مشاهده همه محصولات ←</a></div><div class="route-products">${products.filter(x=>x.id!==p.id&&x.cat===p.cat).slice(0,2).map(routeCard).join('')}</div>
+ </div>`;
+}
+function chooseProductColor(id,color){selectedColors[id]=color;try{localStorage.setItem('lunera-colors',JSON.stringify(selectedColors))}catch(e){}document.querySelectorAll('.detail-color').forEach(b=>{const active=b.getAttribute('aria-label')===color;b.classList.toggle('selected',active);b.setAttribute('aria-pressed',String(active))});const label=document.getElementById('selectedColorName');if(label)label.textContent=color;}
+function changeDetailQty(delta){detailQty=Math.max(1,Math.min(10,detailQty+delta));const out=document.getElementById('detailQty');if(out)out.textContent=new Intl.NumberFormat('fa-IR').format(detailQty)}
+function addSelectedProductToCart(id){cart[id]=(cart[id]||0)+detailQty;updateCart();toast(`${detailQty} عدد با رنگ ${selectedColors[id]||'طلایی'} به سبد اضافه شد ✧`);}
+function setDetailImage(src,button){const img=document.getElementById('detailMainImage');if(img)img.src=src;document.querySelectorAll('.detail-thumb').forEach(x=>x.classList.toggle('active',x===button));}
+
+function applyShopFilters(){const box=document.getElementById('routeProducts');if(!box)return;const cat=document.querySelector('input[name="shopCat"]:checked')?.value||'all',term=(document.getElementById('shopQuery')?.value||'').trim().toLowerCase(),min=Number(document.getElementById('shopMin')?.value||0),max=Number(document.getElementById('shopMax')?.value||0),sort=document.getElementById('shopSort')?.value||'popular';let list=products.filter(p=>(cat==='all'||p.cat===cat)&&p.name.toLowerCase().includes(term)&&p.price>=min&&(!max||p.price<=max));if(sort==='cheap')list.sort((a,b)=>a.price-b.price);else if(sort==='expensive')list.sort((a,b)=>b.price-a.price);else if(sort==='new')list.reverse();document.getElementById('shopCount').textContent=`${list.length} محصول پیدا شد`;box.innerHTML=list.length?list.map(routeCard).join(''):'<div class="shop-empty">محصولی با این مشخصات پیدا نشد. فیلترها را تغییر بده.</div>'}
+function clearShopFilters(){document.querySelector('input[name="shopCat"][value="all"]').checked=true;document.getElementById('shopMin').value='';document.getElementById('shopMax').value='';document.getElementById('shopQuery').value='';document.getElementById('shopSort').value='popular';applyShopFilters()}
+function routeSort(v){const el=document.getElementById('shopSort');if(el){el.value=v;applyShopFilters()}}
+let routeStyle='soft',routeBudget=500000;
+function routeToggle(b,id){document.querySelectorAll('#'+id+' .gift-option').forEach(x=>x.classList.toggle('active',x===b))}
+function routeBuildGift(){let groups={soft:['necklace','earring','hair'],glam:['earring','bracelet','necklace'],daily:['hair','bracelet','earring']},picked=[],sum=0;for(let p of products.filter(x=>groups[routeStyle].includes(x.cat)).sort((a,b)=>a.price-b.price)){if(sum+p.price<=routeBudget&&picked.length<3){picked.push(p);sum+=p.price}}document.getElementById('routeGiftResult').innerHTML=picked.length?`<h3>ترکیب پیشنهادی لونرا · ${money(sum)}</h3><div class="route-products">${picked.map(routeCard).join('')}</div><button class="route-primary" onclick="addGiftSet(${JSON.stringify(picked.map(p=>p.id))})">افزودن ست به سبد</button>`:'<p>با این بودجه ترکیب مناسبی پیدا نشد.</p>'}
+document.querySelector('.login-btn')?.addEventListener('click',()=>navigatePage('account'));
+document.querySelector('.cart-market')?.addEventListener('click',()=>navigatePage('cart'));
+function navigatePage(page,params={}){
+ const q=new URLSearchParams();if(page)q.set('page',page);Object.entries(params).forEach(([k,v])=>{if(v!==undefined&&v!==null&&String(v)!=='')q.set(k,String(v))});
+ const next=q.toString();if(location.hash===(next?'#'+next:'')){routeRender();syncMobileBottomNav();return}
+ location.hash=next?'#'+next:'';routeRender();syncMobileBottomNav();window.scrollTo({top:0,behavior:'auto'});
+}
+// Local HTML links are handled in-page. This avoids Android Chrome trying to reopen
+// the downloaded file through a broken content:// relative URL.
+document.addEventListener('click',function(e){
+ const a=e.target.closest('a[href]');if(!a)return;
+ const raw=a.getAttribute('href')||'';if(raw.startsWith('#'))return;
+ if(!/lunera-pink-atelier\.html(?:[?#]|$)/i.test(raw))return;
+ e.preventDefault();let query='';try{query=new URL(raw,location.href).search.replace(/^\?/,'')}catch(_){}
+ if(!query&&raw.includes('?'))query=raw.split('?')[1].split('#')[0];
+ location.hash=query?'#'+query:'';routeRender();syncMobileBottomNav();window.scrollTo({top:0,behavior:'auto'});
+});
+window.addEventListener('hashchange',()=>{routeRender();syncMobileBottomNav()});
+window.addEventListener('popstate',()=>{routeRender();syncMobileBottomNav()});
+routeRender();
+function syncMobileBottomNav(){const routeQuery=location.hash.startsWith('#page=')?location.hash.slice(1):location.search.replace(/^\?/,'');const q=new URLSearchParams(routeQuery),page=q.get('page')||'home';document.querySelectorAll('#mobileBottomNav a').forEach(a=>{const key=a.dataset.mobilePage;const active=(key==='home'&&!q.has('page'))||(key===page)||(key==='shop'&&page==='product');a.classList.toggle('active',active);if(active)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});const c=document.getElementById('mobileCartCount');if(c)c.textContent=Object.values(cart).reduce((x,y)=>x+y,0)?new Intl.NumberFormat('fa-IR').format(Object.values(cart).reduce((x,y)=>x+y,0)):'۰'}
+syncMobileBottomNav();
+
+</script>
+
+<script>
+(function(){
+ const hero=document.getElementById('atelierHero');
+ if(!hero) return;
+ const stage=document.getElementById('atelierStage');
+ const camera=document.getElementById('atelierCamera');
+ const niches=document.getElementById('atelierNiches');
+ const detail=document.getElementById('atelierDetail');
+ const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const descriptions=[
+  'درخشش آرام و فرم ظریف این گردنبند، انتخابی دوست‌داشتنی برای استایل هر روز توست.',
+  'مرواریدهای لطیف با فرمی کلاسیک؛ جزئیاتی کوچک برای لحظه‌هایی که می‌خواهی بدرخشی.',
+  'زنجیری ظریف با جلوه‌ای گرم و مدرن که به‌تنهایی یا در کنار اکسسوری‌های دیگر زیباست.',
+  'فرمی صدفی و لطیف برای کامل‌کردن مدل مو و اضافه‌کردن یک نقطه درخشان به استایلت.',
+  'لایه‌هایی ظریف و هماهنگ برای ساختن استایلی شخصی و چشم‌نواز.'
+ ];
+ const materials=['آبکاری طلایی','مروارید و آلیاژ','استیل باکیفیت','رزگلد و صدف','آلیاژ با آبکاری طلایی'];
+ const styles=['ظریف و روزمره','کلاسیک و لطیف','مدرن و مینیمال','دخترانه و خاص','لایه‌ای و چشمگیر'];
+ let current=0,opened=false,busy=false;
+ const list=products.slice(0,5);
+ const pad=n=>String(n).padStart(2,'0');
+ function renderNiches(){
+  niches.innerHTML=list.map((p,i)=>`<button class="atelier-niche" data-index="${i}" aria-label="${p.name}، ${money(p.price)}">
+   <img class="main-img" src="${p.img}" alt="${p.name}" draggable="false">
+   <div class="atelier-reflection"><img src="${p.img}" alt="" aria-hidden="true"></div>
+   <span class="atelier-niche-label"><b>${p.name}</b><small>♡ &nbsp; N°${pad(i+1)} · ${money(p.price)}</small></span>
+  </button>`).join('');
+  niches.querySelectorAll('.atelier-niche').forEach(el=>{
+   el.addEventListener('click',()=>openDetail(+el.dataset.index));
+   el.addEventListener('mouseenter',()=>{if(!opened)el.classList.add('hovered')});
+   el.addEventListener('mouseleave',()=>el.classList.remove('hovered'));
+  });
+ }
+ function fillPanel(i){
+  const p=list[i];
+  document.getElementById('atelierDetailKicker').textContent=`N°${pad(i+1)} · LUNÉRA SELECTED`;
+  document.getElementById('atelierDetailName').textContent=p.name;
+  document.getElementById('atelierDetailDesc').textContent=descriptions[i];
+  document.getElementById('atelierMaterial').textContent=materials[i];
+  document.getElementById('atelierStyle').textContent=styles[i];
+  document.getElementById('atelierNumber').textContent=`LN-${pad(i+1)}`;
+  document.getElementById('atelierPrice').textContent=money(p.price);
+  document.getElementById('atelierCounter').textContent=`${pad(i+1)} / 05`;
+  document.getElementById('atelierAdd').onclick=()=>flyToBag(i);
+ }
+ function cameraTo(i){
+  const tile=niches.querySelectorAll('.atelier-niche')[i];
+  if(!tile)return;
+  const sr=stage.getBoundingClientRect(),r=tile.getBoundingClientRect();
+  const mobile=matchMedia('(max-width:820px)').matches;
+  const sx=mobile?.70*sr.width/r.width:.34*sr.width/r.width;
+  const sy=mobile?.40*sr.height/r.height:.78*sr.height/r.height;
+  const scale=Math.min(sx,sy,mobile?2.15:2.0);
+  const cx=r.left-sr.left+r.width/2,cy=r.top-sr.top+r.height/2;
+  const tx=(mobile?.5:.70)*sr.width-cx*scale;
+  const ty=(mobile?.30:.49)*sr.height-cy*scale;
+  camera.style.transform=`translate(${tx}px,${ty}px) scale(${scale})`;
+ }
+ function resetCamera(){camera.style.transform='translate(0px,0px) scale(1)'}
+ function openDetail(i){
+  if(busy||opened)return;
+  busy=true;current=i;opened=true;fillPanel(i);
+  hero.classList.add('is-open');
+  niches.querySelectorAll('.atelier-niche').forEach((el,k)=>el.classList.toggle('selected',k===i));
+  cameraTo(i);
+  setTimeout(()=>{detail.classList.add('on');busy=false},reduce?0:520);
+ }
+ function closeDetail(){
+  if(!opened||busy)return;
+  busy=true;detail.classList.remove('on');
+  setTimeout(()=>{
+   hero.classList.remove('is-open');
+   niches.querySelectorAll('.atelier-niche').forEach(el=>el.classList.remove('selected'));
+   resetCamera();opened=false;busy=false;
+  },reduce?0:220);
+ }
+ function move(delta){
+  if(!opened||busy)return;
+  busy=true;detail.classList.remove('on');
+  setTimeout(()=>{
+   current=(current+delta+list.length)%list.length;fillPanel(current);
+   niches.querySelectorAll('.atelier-niche').forEach((el,k)=>el.classList.toggle('selected',k===current));
+   cameraTo(current);
+   setTimeout(()=>{detail.classList.add('on');busy=false},reduce?0:260);
+  },reduce?0:190);
+ }
+ function flyToBag(i){
+  const p=list[i],tile=niches.querySelectorAll('.atelier-niche')[i],img=tile.querySelector('.main-img');
+  const from=img.getBoundingClientRect(),target=document.getElementById('cartCount').getBoundingClientRect();
+  const size=Math.max(42,Math.min(110,from.width*.48));
+  const ball=document.createElement('div');ball.className='atelier-fly';
+  ball.style.width=size+'px';ball.style.height=size+'px';
+  ball.style.left=(from.left+from.width/2-size/2)+'px';
+  ball.style.top=(from.top+from.height*.65-size/2)+'px';
+  const clone=document.createElement('img');clone.src=p.img;ball.appendChild(clone);document.body.appendChild(ball);
+  const x=target.left+target.width/2-(from.left+from.width/2);
+  const y=target.top+target.height/2-(from.top+from.height*.65);
+  const anim=ball.animate([
+   {transform:'translate(0,0) scale(1)',borderRadius:'18%',opacity:1},
+   {transform:`translate(${x*.52}px,${y*.36-70}px) scale(.52)`,borderRadius:'48%',offset:.4},
+   {transform:`translate(${x*.94}px,${y*.82-28}px) scale(.22)`,borderRadius:'50%',offset:.78},
+   {transform:`translate(${x}px,${y}px) scale(.06)`,borderRadius:'50%',opacity:.75}
+  ],{duration:reduce?0:900,easing:'cubic-bezier(.4,0,.3,1)'});
+  anim.onfinish=()=>{ball.remove();addToCart(p.id);const c=document.getElementById('cartCount');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');const bag=document.querySelector('.cart-market');bag?.classList.add('pulse');setTimeout(()=>bag?.classList.remove('pulse'),450)};
+ }
+ document.getElementById('atelierBack').addEventListener('click',closeDetail);
+ document.getElementById('atelierPrev').addEventListener('click',()=>move(-1));
+ document.getElementById('atelierNext').addEventListener('click',()=>move(1));
+ document.addEventListener('keydown',e=>{
+  if(!opened)return;
+  if(e.key==='Escape'){closeDetail();return}
+  if(e.key==='ArrowLeft')move(1);
+  if(e.key==='ArrowRight')move(-1);
+ });
+ let resizeTimer;
+ window.addEventListener('resize',()=>{
+  clearTimeout(resizeTimer);
+  resizeTimer=setTimeout(()=>{if(opened){busy=false;cameraTo(current)}},120);
+ });
+ renderNiches();
+})();
+</script>
+
+</body></html>
